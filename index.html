@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Way to Learn Programming for Free | CodeMentor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes cmTabPanelIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cm-tab-panel-active {
+      animation: cmTabPanelIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .dark .liquid-glass {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flashcard-inner.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/60 dark:border-slate-800/60 liquid-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 group rounded-xl p-1">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-cyan-500 to-emerald-500 flex items-center justify-center text-white shadow-md overflow-hidden">
+          <img id="brand-logo-img" src="logo.png" alt="CodeMentor logo" class="w-full h-full object-cover" onload="const ic=this.nextElementSibling;if(ic)ic.style.display='none'" onerror="this.style.display='none'">
+          <i data-lucide="terminal" class="w-5 h-5"></i>
+        </div>
+        <span class="text-xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-cyan-400">
+          CodeMentor
+        </span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+        <button type="button" onclick="navigateTo('home')" id="nav-home" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70">Languages</button>
+        <button type="button" onclick="navigateTo('curriculum')" id="nav-curriculum" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70">Curriculum</button>
+        <button type="button" onclick="navigateTo('lesson')" id="nav-lesson" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70">Workspace</button>
+        <button type="button" onclick="navigateTo('streak')" id="nav-streak" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-1.5">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i> Streak
+        </button>
+        <button type="button" onclick="switchExtraTab('challenge')" id="nav-challenge" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-cyan-500"></i> Challenge
+        </button>
+        <button type="button" onclick="switchExtraTab('playground')" id="nav-playground" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-1.5">
+          <i data-lucide="square-terminal" class="w-4 h-4 text-indigo-500"></i> Playground
+        </button>
+        <button type="button" onclick="switchExtraTab('flashcards')" id="nav-flashcards" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4 text-emerald-500"></i> Flashcards
+        </button>
+        <button type="button" onclick="switchExtraTab('bookmarks')" id="nav-bookmarks" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/70 flex items-center gap-1.5">
+          <i data-lucide="bookmark" class="w-4 h-4 text-cyan-400"></i> Bookmarks
+          <span id="nav-bookmarks-count" class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-cyan-600 dark:text-cyan-300">0</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full liquid-glass text-xs font-semibold">
+          <i data-lucide="trophy" class="w-3.5 h-3.5 text-emerald-500"></i>
+          <span id="global-xp" class="tabular-nums">0 XP</span>
+        </div>
+        <button type="button" onclick="navigateTo('streak')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full liquid-glass text-xs font-bold">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span id="global-streak" class="tabular-nums">0d</span>
+        </button>
+        <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl liquid-glass text-xs font-bold" title="Toggle Theme">
+          <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWS -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+
+    <!-- 1. HOME / LANGUAGES -->
+    <section id="view-home" data-main-view="home" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <h1 class="text-4xl font-extrabold tracking-tight">Learn to code in <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400">any language</span>.</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Pick a path below or jump straight into Challenge, Playground, Flashcards, or Bookmarks above.</p>
+      </div>
+      <div id="language-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 2. CURRICULUM -->
+    <section id="view-curriculum" data-main-view="curriculum" class="hidden space-y-6">
+      <div class="p-6 rounded-3xl liquid-glass flex items-center justify-between gap-4">
+        <div>
+          <h2 id="curr-lang-title" class="text-2xl font-extrabold">Learning Path</h2>
+          <p id="curr-lang-desc" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-semibold">Back to Languages</button>
+      </div>
+      <div id="curriculum-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. WORKSPACE / LESSON -->
+    <section id="view-lesson" data-main-view="lesson" class="hidden space-y-5">
+      <div class="p-6 rounded-3xl liquid-glass space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Lesson</span>
+          <span id="lesson-pass-status" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-400">Self-Check Pending</span>
+        </div>
+        <h2 id="lesson-title" class="text-2xl font-extrabold">Workspace</h2>
+        <p id="lesson-desc" class="text-sm text-slate-600 dark:text-slate-400">Select a lesson from the Curriculum tab to start coding.</p>
+        <div class="pt-1">
+          <button type="button" onclick="navigateTo('curriculum')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Open Curriculum</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STREAK -->
+    <section id="view-streak" data-main-view="streak" class="hidden space-y-6">
+      <div class="p-6 sm:p-8 rounded-3xl liquid-glass flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-4 h-4"></i> Personal Daily Streak
+          </span>
+          <div class="flex items-baseline gap-2">
+            <span id="streak-count-big" class="text-4xl font-extrabold tabular-nums">0</span>
+            <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">day streak</span>
+          </div>
+          <p id="streak-status-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Complete a lesson or open a flashcard each day to keep your streak alive. Miss a day and it resets to 0.</p>
+        </div>
+        <div class="px-4 py-2 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs font-semibold text-amber-400 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          Auto-tracked via lessons &amp; flashcards
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHALLENGE -->
+    <section id="view-extra-challenge" data-extra-panel="challenge" class="hidden space-y-6">
+      <div class="p-6 sm:p-8 rounded-3xl liquid-glass space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">DAILY CHALLENGE</span>
+            <span id="extra-challenge-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Completed</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleBookmarkItem('challenge')" id="extra-challenge-bookmark-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Bookmark</button>
+            <button type="button" onclick="cycleExtraChallenge()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Next Challenge</button>
+          </div>
+        </div>
+        <h2 id="extra-challenge-title" class="text-2xl sm:text-3xl font-extrabold"></h2>
+        <p id="extra-challenge-prompt" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div id="extra-challenge-hint" class="hidden p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-xs sm:text-sm text-indigo-300"></div>
+        <pre class="p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-xs sm:text-sm overflow-x-auto"><code id="extra-challenge-code"></code></pre>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="toggleExtraChallengeHint()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Toggle Hint</button>
+          <button type="button" onclick="loadChallengeIntoPlayground()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">Open in Playground</button>
+          <button type="button" onclick="completeExtraChallenge()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">Mark Complete (+25 XP)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PLAYGROUND -->
+    <section id="view-extra-playground" data-extra-panel="playground" class="hidden space-y-5">
+      <div class="p-5 sm:p-6 rounded-3xl liquid-glass space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setExtraPlaygroundPreset('card')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Card Preset</button>
+            <button type="button" onclick="setExtraPlaygroundPreset('counter')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Counter Preset</button>
+            <button type="button" onclick="clearExtraPlayground()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Clear</button>
+          </div>
+          <button type="button" onclick="runExtraPlayground()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white hover:opacity-95">Run Code</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex gap-1 p-2 bg-slate-900 border-b border-slate-800" role="tablist" aria-label="Playground editor tabs">
+              <button type="button" role="tab" aria-selected="true" onclick="switchExtraEditorTab('html')" id="extra-ed-html" class="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-indigo-600 text-white">HTML</button>
+              <button type="button" role="tab" aria-selected="false" onclick="switchExtraEditorTab('css')" id="extra-ed-css" class="px-3 py-1 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:bg-slate-800">CSS</button>
+              <button type="button" role="tab" aria-selected="false" onclick="switchExtraEditorTab('js')" id="extra-ed-js" class="px-3 py-1 rounded-lg text-xs font-mono font-semibold text-slate-300 hover:bg-slate-800">JS</button>
+            </div>
+            <textarea id="extra-code-html" rows="12" spellcheck="false" class="w-full p-3.5 bg-slate-950 text-cyan-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+            <textarea id="extra-code-css" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-indigo-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+            <textarea id="extra-code-js" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-emerald-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">Live Preview</div>
+            <iframe id="extra-preview-frame" sandbox="allow-scripts" title="Playground Preview" class="w-full h-[304px] bg-slate-900 border-0"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FLASHCARDS -->
+    <section id="view-extra-flashcards" data-extra-panel="flashcards" class="hidden space-y-6">
+      <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl liquid-glass space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="extra-fc-counter" class="text-xs font-mono font-semibold text-emerald-400">Card 1 of 4</span>
+          <button type="button" onclick="toggleBookmarkItem('flashcard')" id="extra-fc-bookmark-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Bookmark Card</button>
+        </div>
+        <div class="perspective-1000">
+          <div id="extra-fc-inner" onclick="flipExtraFlashcard()" class="flashcard-inner cursor-pointer">
+            <div class="flashcard-face absolute inset-0 p-6 rounded-2xl bg-slate-900/90 border border-slate-700/80 flex flex-col justify-between">
+              <span class="text-xs font-mono uppercase text-cyan-400">Front — Click to flip</span>
+              <h3 id="extra-fc-front" class="text-xl sm:text-2xl font-extrabold text-white my-auto"></h3>
+              <span class="text-xs text-slate-400">Tap card for answer</span>
+            </div>
+            <div class="flashcard-face flashcard-back absolute inset-0 p-6 rounded-2xl bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-500/40 flex flex-col justify-between">
+              <span class="text-xs font-mono uppercase text-emerald-400">Back</span>
+              <div class="my-auto space-y-2">
+                <p id="extra-fc-back" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+                <pre class="p-2.5 rounded-xl bg-slate-950/90 text-cyan-300 font-mono text-xs overflow-x-auto"><code id="extra-fc-sample"></code></pre>
+              </div>
+              <span class="text-xs text-slate-400">Tap card to flip back</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <button type="button" onclick="prevExtraFlashcard()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Previous</button>
+          <button type="button" onclick="flipExtraFlashcard()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white">Flip Card</button>
+          <button type="button" onclick="nextExtraFlashcard()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/70 dark:bg-slate-800 hover:opacity-90">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BOOKMARKS -->
+    <section id="view-extra-bookmarks" data-extra-panel="bookmarks" class="hidden space-y-6">
+      <div class="p-6 sm:p-8 rounded-3xl liquid-glass space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold">Saved Bookmarks</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Challenges and flashcards you bookmarked, saved in localStorage.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setExtraBookmarkFilter('all')" id="bm-filter-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">All</button>
+            <button type="button" onclick="setExtraBookmarkFilter('Challenge')" id="bm-filter-challenge" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Challenges</button>
+            <button type="button" onclick="setExtraBookmarkFilter('Flashcard')" id="bm-filter-flashcard" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Flashcards</button>
+            <button type="button" onclick="clearAllBookmarks()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-400 hover:bg-rose-500/25">Clear All</button>
+          </div>
+        </div>
+        <div id="extra-bookmarks-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300">
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        streak: 'cm_streak',
+        lastStreakDate: 'cm_last_streak_date',
+        xp: 'cm_xp_total',
+        bookmarks: 'cm_extra_bookmarks_v1',
+        completedChallenges: 'cm_extra_completed_challenges_v1',
+        playground: 'cm_extra_playground_v1'
+      };
+
+      const LANGUAGES = [
+        { id: 'python', name: 'Python', icon: '🐍', desc: 'Beginner-friendly syntax for AI, automation, and web apps.' },
+        { id: 'javascript', name: 'JavaScript', icon: '⚡', desc: 'Build interactive websites, apps, and browser games.' },
+        { id: 'html', name: 'HTML / CSS', icon: '🎨', desc: 'Structure and style beautiful, responsive web pages.' }
+      ];
+
+      const EXTRA_CHALLENGES = [
+        {
+          id: 'ch-1',
+          title: 'Filter Even Numbers',
+          prompt: 'Write a function that takes an array of numbers and returns only the even numbers.',
+          hint: 'Use the remainder operator (%) to check if a number divided by 2 leaves 0.',
+          code: 'function getEvens(nums) {\n  // return even numbers\n}',
+          presetHtml: '<div class="box">\n  <h3>Even Filter</h3>\n  <pre id="out"></pre>\n</div>',
+          presetCss: '.box { font-family: system-ui, sans-serif; color: #f8fafc; padding: 16px; }\npre { color: #34d399; }',
+          presetJs: 'const evens = [1, 2, 3, 4, 5, 6].filter(n => n % 2 === 0);\ndocument.getElementById("out").textContent = JSON.stringify(evens);'
+        },
+        {
+          id: 'ch-2',
+          title: 'Reverse a String',
+          prompt: 'Turn a word like "CodeMentor" into "rotneMedoC" without mutating the original string.',
+          hint: 'Split into characters, reverse the array, and join them back together.',
+          code: 'function reverseText(str) {\n  // return reversed string\n}',
+          presetHtml: '<div class="box">\n  <h3>String Reverser</h3>\n  <p id="res"></p>\n</div>',
+          presetCss: '.box { font-family: system-ui, sans-serif; color: #f8fafc; padding: 16px; }\np { color: #22d3ee; font-weight: 700; }',
+          presetJs: 'const word = "CodeMentor";\ndocument.getElementById("res").textContent = word.split("").reverse().join("");'
+        }
+      ];
+
+      const EXTRA_FLASHCARDS = [
+        {
+          id: 'fc-1',
+          front: 'What does Array.prototype.map() return?',
+          back: 'A new array of the same length with each element transformed by your callback function.',
+          sample: '[1, 2, 3].map(x => x * 2) // [2, 4, 6]'
+        },
+        {
+          id: 'fc-2',
+          front: 'Difference between == and === in JavaScript?',
+          back: '=== checks both value and type without type coercion; == can coerce types before comparing.',
+          sample: '"5" === 5 // false\n5 === 5     // true'
+        },
+        {
+          id: 'fc-3',
+          front: 'What does localStorage store?',
+          back: 'Key-value string pairs that persist in the browser across page reloads until cleared.',
+          sample: 'localStorage.setItem("k", JSON.stringify({ ok: true }))'
+        },
+        {
+          id: 'fc-4',
+          front: 'Why use backface-visibility: hidden on a 3D card?',
+          back: 'It hides the reverse side of each face while rotating in 3D space so text does not show mirrored.',
+          sample: '.flashcard-face { backface-visibility: hidden; }'
+        }
+      ];
+
+      const PLAYGROUND_PRESETS = {
+        card: {
+          html: '<div class="card">\n  <span class="tag">Liquid Glass</span>\n  <h3>Hello, CodeMentor!</h3>\n  <p>Edit HTML, CSS, or JS and hit Run Code.</p>\n</div>',
+          css: 'body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #090d16; font-family: system-ui, sans-serif; }\n.card { padding: 24px; border-radius: 20px; background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.25); color: #f8fafc; max-width: 300px; }\n.tag { font-size: 11px; color: #22d3ee; text-transform: uppercase; letter-spacing: 0.08em; }',
+          js: 'console.log("Card preset loaded");'
+        },
+        counter: {
+          html: '<div class="wrap">\n  <h3 id="count">0</h3>\n  <button id="inc">+1</button>\n  <button id="reset">Reset</button>\n</div>',
+          css: 'body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #090d16; color: #f8fafc; font-family: system-ui, sans-serif; }\n.wrap { text-align: center; }\nh3 { font-size: 2.2rem; margin: 0 0 12px; color: #34d399; }\nbutton { margin: 0 4px; padding: 8px 14px; border-radius: 10px; border: 0; background: #4f46e5; color: #fff; font-weight: 600; cursor: pointer; }',
+          js: 'let c = 0;\nconst el = document.getElementById("count");\ndocument.getElementById("inc").onclick = () => { el.textContent = ++c; };\ndocument.getElementById("reset").onclick = () => { c = 0; el.textContent = c; };'
+        }
+      };
+
+      let challengeIdx = 0;
+      let flashcardIdx = 0;
+      let flashcardFlipped = false;
+      let bookmarkFilter = 'all';
+
+      function safeRun(fn, fallback) {
+        try {
+          return fn();
+        } catch (err) {
+          console.warn('CodeMentor safeRun caught:', err);
+          return fallback;
+        }
+      }
+
+      function readJson(key, fallback) {
+        return safeRun(() => {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        }, fallback);
+      }
+
+      function writeJson(key, value) {
+        safeRun(() => {
+          localStorage.setItem(key, JSON.stringify(value));
+        });
+      }
+
+      function safeIcons() {
+        safeRun(() => {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        });
+      }
+
+      function showToast(msg) {
+        safeRun(() => {
+          const toast = document.getElementById('toast');
+          const el = document.getElementById('toast-message');
+          if (!toast || !el) return;
+          el.textContent = msg;
+          toast.classList.remove('opacity-0', 'pointer-events-none');
+          toast.classList.add('opacity-100');
+          clearTimeout(window._cmToastTimer);
+          window._cmToastTimer = setTimeout(() => {
+            toast.classList.remove('opacity-100');
+            toast.classList.add('opacity-0', 'pointer-events-none');
+          }, 2500);
+        });
+      }
+
+      function hideAllPanels() {
+        safeRun(() => {
+          document.querySelectorAll('[data-main-view], [data-extra-panel]').forEach((el) => {
+            el.classList.add('hidden');
+            el.classList.remove('cm-tab-panel-active');
+            el.style.display = 'none';
+          });
+        });
+      }
+
+      function revealPanel(el) {
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.style.display = '';
+        el.classList.add('cm-tab-panel-active');
+      }
+
+      function setActiveNavButton(navId) {
+        safeRun(() => {
+          document.querySelectorAll('header nav button[id^="nav-"]').forEach((btn) => {
+            const active = btn.id === navId;
+            btn.classList.toggle('bg-indigo-500/15', active);
+            btn.classList.toggle('text-indigo-500', active);
+            btn.classList.toggle('dark:text-indigo-300', active);
+          });
+        });
+      }
+
+      window.navigateTo = function (viewName) {
+        hideAllPanels();
+        revealPanel(document.getElementById('view-' + viewName));
+        setActiveNavButton('nav-' + viewName);
+        if (viewName === 'streak') safeRun(renderStreak);
+        safeIcons();
+      };
+
+      window.switchExtraTab = function (tabName) {
+        hideAllPanels();
+        revealPanel(document.querySelector('[data-extra-panel="' + tabName + '"]'));
+        setActiveNavButton('nav-' + tabName);
+        if (tabName === 'challenge') safeRun(renderExtraChallenge);
+        if (tabName === 'playground') safeRun(loadSavedOrDefaultPlayground);
+        if (tabName === 'flashcards') {
+          safeRun(renderExtraFlashcard);
+          if (window.recordStreakActivity) window.recordStreakActivity('Flashcard studied');
+        }
+        if (tabName === 'bookmarks') safeRun(renderExtraBookmarks);
+        safeIcons();
+      };
+
+      window.toggleTheme = function () {
+        safeRun(() => {
+          document.documentElement.classList.toggle('dark');
+          safeIcons();
+        });
+      };
+
+      function updateHeaderStats() {
+        const xp = Number(localStorage.getItem(STORAGE_KEYS.xp) || '0');
+        const streak = Number(localStorage.getItem(STORAGE_KEYS.streak) || '0');
+        const xpEl = document.getElementById('global-xp');
+        const stEl = document.getElementById('global-streak');
+        if (xpEl) xpEl.textContent = xp + ' XP';
+        if (stEl) stEl.textContent = streak + 'd';
+      }
+
+      function dayOffsetFromToday(isoDate) {
+        if (!isoDate) return null;
+        const parts = String(isoDate).split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+        const now = new Date();
+        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        return Math.round((todayUtc - targetUtc) / 86400000);
+      }
+
+      function todayLocalKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function syncStreakForMissedDays() {
+        const last = localStorage.getItem(STORAGE_KEYS.lastStreakDate) || '';
+        const diff = dayOffsetFromToday(last);
+        if (diff !== null && diff > 1) {
+          localStorage.setItem(STORAGE_KEYS.streak, '0');
+          updateHeaderStats();
+          return 0;
+        }
+        return Number(localStorage.getItem(STORAGE_KEYS.streak) || '0');
+      }
+
+      window.recordStreakActivity = function (reasonLabel) {
+        safeRun(() => {
+          syncStreakForMissedDays();
+          const today = todayLocalKey();
+          const last = localStorage.getItem(STORAGE_KEYS.lastStreakDate) || '';
+          if (last === today) {
+            updateHeaderStats();
+            renderStreak();
+            return;
+          }
+          const diff = dayOffsetFromToday(last);
+          const current = diff === 1 ? Number(localStorage.getItem(STORAGE_KEYS.streak) || '0') : 0;
+          const next = current + 1;
+          localStorage.setItem(STORAGE_KEYS.streak, String(next));
+          localStorage.setItem(STORAGE_KEYS.lastStreakDate, today);
+          updateHeaderStats();
+          renderStreak();
+          showToast((reasonLabel ? reasonLabel + ' — ' : '') + next + '-day streak active!');
+        });
+      };
+
+      function renderStreak() {
+        const streak = syncStreakForMissedDays();
+        const last = localStorage.getItem(STORAGE_KEYS.lastStreakDate) || '';
+        const today = todayLocalKey();
+        const big = document.getElementById('streak-count-big');
+        const status = document.getElementById('streak-status-text');
+        if (big) big.textContent = String(streak);
+        if (status) {
+          status.textContent = last === today
+            ? 'Active today via study activity — come back tomorrow to keep it going!'
+            : 'Complete a lesson or open a flashcard today to start or continue your streak (resets to 0 if you miss a day).';
+        }
+      }
+
+      function renderLanguages() {
+        const grid = document.getElementById('language-grid');
+        if (!grid) return;
+        grid.innerHTML = LANGUAGES.map((l) => `
+          <button type="button" onclick="openLanguage('${l.id}')" class="text-left p-5 rounded-2xl liquid-glass hover:border-indigo-500/60 transition-all space-y-2">
+            <div class="text-3xl">${l.icon}</div>
+            <h3 class="text-lg font-extrabold">${l.name}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${l.desc}</p>
+          </button>
+        `).join('');
+      }
+
+      window.openLanguage = function (langId) {
+        safeRun(() => {
+          const lang = LANGUAGES.find((l) => l.id === langId) || LANGUAGES[0];
+          const title = document.getElementById('curr-lang-title');
+          const desc = document.getElementById('curr-lang-desc');
+          if (title) title.textContent = lang.name + ' Learning Path';
+          if (desc) desc.textContent = lang.desc;
+          window.navigateTo('curriculum');
+        });
+      };
+
+      // Challenge
+      function getCurrentChallenge() {
+        return EXTRA_CHALLENGES[challengeIdx % EXTRA_CHALLENGES.length];
+      }
+
+      function renderExtraChallenge() {
+        const ch = getCurrentChallenge();
+        const done = readJson(STORAGE_KEYS.completedChallenges, []).includes(ch.id);
+        const t = document.getElementById('extra-challenge-title');
+        const p = document.getElementById('extra-challenge-prompt');
+        const h = document.getElementById('extra-challenge-hint');
+        const c = document.getElementById('extra-challenge-code');
+        const b = document.getElementById('extra-challenge-badge');
+        if (t) t.textContent = ch.title;
+        if (p) p.textContent = ch.prompt;
+        if (h) { h.textContent = ch.hint; h.classList.add('hidden'); }
+        if (c) c.textContent = ch.code;
+        if (b) b.classList.toggle('hidden', !done);
+        updateBookmarkButtonLabels();
+      }
+
+      window.cycleExtraChallenge = function () {
+        safeRun(() => {
+          challengeIdx = (challengeIdx + 1) % EXTRA_CHALLENGES.length;
+          renderExtraChallenge();
+        });
+      };
+
+      window.toggleExtraChallengeHint = function () {
+        safeRun(() => {
+          const h = document.getElementById('extra-challenge-hint');
+          if (h) h.classList.toggle('hidden');
+        });
+      };
+
+      window.completeExtraChallenge = function () {
+        safeRun(() => {
+          const ch = getCurrentChallenge();
+          const list = readJson(STORAGE_KEYS.completedChallenges, []);
+          if (!list.includes(ch.id)) {
+            list.push(ch.id);
+            writeJson(STORAGE_KEYS.completedChallenges, list);
+            const nextXp = Number(localStorage.getItem(STORAGE_KEYS.xp) || '0') + 25;
+            localStorage.setItem(STORAGE_KEYS.xp, String(nextXp));
+            updateHeaderStats();
+            showToast('Challenge complete! +25 XP');
+          } else {
+            showToast('Challenge already completed');
+          }
+          renderExtraChallenge();
+        });
+      };
+
+      window.loadChallengeIntoPlayground = function () {
+        safeRun(() => {
+          const ch = getCurrentChallenge();
+          const htmlTa = document.getElementById('extra-code-html');
+          const cssTa = document.getElementById('extra-code-css');
+          const jsTa = document.getElementById('extra-code-js');
+          if (htmlTa) htmlTa.value = ch.presetHtml;
+          if (cssTa) cssTa.value = ch.presetCss;
+          if (jsTa) jsTa.value = ch.presetJs;
+          window.switchExtraTab('playground');
+        });
+      };
+
+      // Playground
+      window.switchExtraEditorTab = function (lang) {
+        safeRun(() => {
+          ['html', 'css', 'js'].forEach((t) => {
+            const ta = document.getElementById('extra-code-' + t);
+            const btn = document.getElementById('extra-ed-' + t);
+            const active = t === lang;
+            if (ta) {
+              ta.classList.toggle('hidden', !active);
+              ta.style.display = active ? '' : 'none';
+            }
+            if (btn) {
+              btn.setAttribute('aria-selected', active ? 'true' : 'false');
+              btn.classList.toggle('bg-indigo-600', active);
+              btn.classList.toggle('text-white', active);
+              btn.classList.toggle('text-slate-300', !active);
+            }
+          });
+        });
+      };
+
+      function loadSavedOrDefaultPlayground() {
+        const saved = readJson(STORAGE_KEYS.playground, null);
+        const p = saved || PLAYGROUND_PRESETS.card;
+        const htmlTa = document.getElementById('extra-code-html');
+        const cssTa = document.getElementById('extra-code-css');
+        const jsTa = document.getElementById('extra-code-js');
+        if (htmlTa && !htmlTa.value) htmlTa.value = p.html;
+        if (cssTa && !cssTa.value) cssTa.value = p.css;
+        if (jsTa && !jsTa.value) jsTa.value = p.js;
+        window.switchExtraEditorTab('html');
+        window.runExtraPlayground();
+      }
+
+      window.setExtraPlaygroundPreset = function (name) {
+        safeRun(() => {
+          const p = PLAYGROUND_PRESETS[name];
+          if (!p) return;
+          document.getElementById('extra-code-html').value = p.html;
+          document.getElementById('extra-code-css').value = p.css;
+          document.getElementById('extra-code-js').value = p.js;
+          window.runExtraPlayground();
+        });
+      };
+
+      window.clearExtraPlayground = function () {
+        safeRun(() => {
+          document.getElementById('extra-code-html').value = '';
+          document.getElementById('extra-code-css').value = '';
+          document.getElementById('extra-code-js').value = '';
+          window.runExtraPlayground();
+        });
+      };
+
+      window.runExtraPlayground = function () {
+        safeRun(() => {
+          const html = (document.getElementById('extra-code-html') || {}).value || '';
+          const css = (document.getElementById('extra-code-css') || {}).value || '';
+          const js = (document.getElementById('extra-code-js') || {}).value || '';
+          writeJson(STORAGE_KEYS.playground, { html, css, js });
+          const frame = document.getElementById('extra-preview-frame');
+          if (!frame) return;
+          const openScript = '<' + 'script>';
+          const closeScript = '</' + 'script>';
+          const safeJs = js.replace(/<\/script>/gi, '<\\/script>');
+          frame.srcdoc = '<!DOCTYPE html><html><head><style>' + css + '</style><' + '/head><body>' + html + openScript + safeJs + closeScript + '<' + '/body><' + '/html>';
+        });
+      };
+
+      // Flashcards
+      function getCurrentFlashcard() {
+        return EXTRA_FLASHCARDS[flashcardIdx % EXTRA_FLASHCARDS.length];
+      }
+
+      function renderExtraFlashcard() {
+        const fc = getCurrentFlashcard();
+        flashcardFlipped = false;
+        const inner = document.getElementById('extra-fc-inner');
+        if (inner) inner.classList.remove('is-flipped');
+        document.getElementById('extra-fc-counter').textContent = 'Card ' + (flashcardIdx + 1) + ' of ' + EXTRA_FLASHCARDS.length;
+        document.getElementById('extra-fc-front').textContent = fc.front;
+        document.getElementById('extra-fc-back').textContent = fc.back;
+        document.getElementById('extra-fc-sample').textContent = fc.sample;
+        updateBookmarkButtonLabels();
+      }
+
+      window.flipExtraFlashcard = function () {
+        safeRun(() => {
+          flashcardFlipped = !flashcardFlipped;
+          const inner = document.getElementById('extra-fc-inner');
+          if (inner) inner.classList.toggle('is-flipped', flashcardFlipped);
+          if (window.recordStreakActivity) window.recordStreakActivity('Flashcard studied');
+        });
+      };
+
+      window.nextExtraFlashcard = function () {
+        safeRun(() => {
+          flashcardIdx = (flashcardIdx + 1) % EXTRA_FLASHCARDS.length;
+          renderExtraFlashcard();
+          if (window.recordStreakActivity) window.recordStreakActivity('Flashcard studied');
+        });
+      };
+
+      window.prevExtraFlashcard = function () {
+        safeRun(() => {
+          flashcardIdx = (flashcardIdx - 1 + EXTRA_FLASHCARDS.length) % EXTRA_FLASHCARDS.length;
+          renderExtraFlashcard();
+          if (window.recordStreakActivity) window.recordStreakActivity('Flashcard studied');
+        });
+      };
+
+      // Bookmarks
+      function updateBookmarkBadge() {
+        const list = readJson(STORAGE_KEYS.bookmarks, []);
+        const badge = document.getElementById('nav-bookmarks-count');
+        if (badge) badge.textContent = String(list.length);
+      }
+
+      function updateBookmarkButtonLabels() {
+        const list = readJson(STORAGE_KEYS.bookmarks, []);
+        const chBtn = document.getElementById('extra-challenge-bookmark-btn');
+        const fcBtn = document.getElementById('extra-fc-bookmark-btn');
+        if (chBtn) chBtn.textContent = list.some((x) => x.id === getCurrentChallenge().id) ? 'Bookmarked' : 'Bookmark';
+        if (fcBtn) fcBtn.textContent = list.some((x) => x.id === getCurrentFlashcard().id) ? 'Bookmarked' : 'Bookmark Card';
+      }
+
+      window.toggleBookmarkItem = function (kind) {
+        safeRun(() => {
+          const list = readJson(STORAGE_KEYS.bookmarks, []);
+          const item = kind === 'flashcard'
+            ? { id: getCurrentFlashcard().id, type: 'Flashcard', title: getCurrentFlashcard().front, detail: getCurrentFlashcard().back }
+            : { id: getCurrentChallenge().id, type: 'Challenge', title: getCurrentChallenge().title, detail: getCurrentChallenge().prompt };
+          const idx = list.findIndex((x) => x.id === item.id);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.unshift(item);
+          writeJson(STORAGE_KEYS.bookmarks, list);
+          updateBookmarkBadge();
+          updateBookmarkButtonLabels();
+          showToast(idx >= 0 ? 'Removed bookmark' : 'Saved to bookmarks!');
+        });
+      };
+
+      window.setExtraBookmarkFilter = function (filter) {
+        safeRun(() => {
+          bookmarkFilter = filter;
+          const map = { all: 'bm-filter-all', Challenge: 'bm-filter-challenge', Flashcard: 'bm-filter-flashcard' };
+          Object.entries(map).forEach(([k, id]) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            const active = k === filter;
+            btn.className = active
+              ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
+              : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          });
+          renderExtraBookmarks();
+        });
+      };
+
+      window.removeBookmarkById = function (id) {
+        safeRun(() => {
+          const next = readJson(STORAGE_KEYS.bookmarks, []).filter((x) => x.id !== id);
+          writeJson(STORAGE_KEYS.bookmarks, next);
+          updateBookmarkBadge();
+          updateBookmarkButtonLabels();
+          renderExtraBookmarks();
+        });
+      };
+
+      window.clearAllBookmarks = function () {
+        safeRun(() => {
+          writeJson(STORAGE_KEYS.bookmarks, []);
+          updateBookmarkBadge();
+          updateBookmarkButtonLabels();
+          renderExtraBookmarks();
+        });
+      };
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function renderExtraBookmarks() {
+        const box = document.getElementById('extra-bookmarks-list');
+        if (!box) return;
+        const all = readJson(STORAGE_KEYS.bookmarks, []);
+        updateBookmarkBadge();
+        const items = bookmarkFilter === 'all' ? all : all.filter((x) => x.type === bookmarkFilter);
+        if (!items.length) {
+          box.innerHTML = '<div class="col-span-full p-6 rounded-2xl border border-slate-800/70 text-center text-sm text-slate-400">No bookmarks in this filter yet.</div>';
+          return;
+        }
+        box.innerHTML = items.map((item) =>
+          '<div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-mono uppercase text-cyan-400">' + escapeHtml(item.type) + '</span>' +
+              '<button type="button" onclick="removeBookmarkById(\'' + escapeHtml(item.id) + '\')" class="text-xs text-rose-400 hover:underline">Remove</button>' +
+            '</div>' +
+            '<h3 class="font-bold text-sm text-white">' + escapeHtml(item.title) + '</h3>' +
+            '<p class="text-xs text-slate-400">' + escapeHtml(item.detail) + '</p>' +
+          '</div>'
+        ).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        safeRun(renderLanguages);
+        safeRun(syncStreakForMissedDays);
+        safeRun(updateHeaderStats);
+        safeRun(updateBookmarkBadge);
+        safeRun(renderExtraChallenge);
+        safeRun(renderExtraFlashcard);
+        window.navigateTo('home');
+      });
+    })();
+  </script>
+<style>
+body{background-image:radial-gradient(at 10% 10%,#6366f144,transparent 45%),radial-gradient(at 90% 30%,#06b6d444,transparent 45%),radial-gradient(at 50% 95%,#10b98133,transparent 45%);background-attachment:fixed}
+.liquid-glass{box-shadow:inset 0 1px 0 #fff6,0 12px 32px #0f172a22}
+body.kid{font-family:Fredoka,"Comic Sans MS",system-ui;background-image:radial-gradient(at 0 0,#f472b699,transparent 45%),radial-gradient(at 100% 0,#facc1599,transparent 45%),radial-gradient(at 100% 100%,#22d3ee99,transparent 45%),radial-gradient(at 0 100%,#a78bfa99,transparent 45%)}
+body.kid button{border-radius:999px}body.kid .liquid-glass{border:3px solid #f472b6aa;border-radius:28px}
+.cm-in{width:100%;padding:.7rem;border-radius:12px;border:1px solid #64748b88;background:#0f172a;color:#f8fafc}
+.cm-btn{padding:.5rem 1rem;border-radius:12px;background:#4f46e5;color:#fff;font-weight:700}
+.cm-pop{position:fixed;z-index:60;padding:1.25rem;border-radius:20px;width:min(360px,92vw)}
+@media(max-width:767px){header nav{display:flex!important;position:fixed;bottom:0;left:0;right:0;overflow-x:auto;background:#0f172af2;color:#fff;z-index:45}header{backdrop-filter:none!important}}
+</style>
+<div id="cm-gate" style="display:none;position:fixed;inset:0;z-index:58;background:#020617ee"></div>
+<div id="cm-login" class="cm-pop liquid-glass space-y-3" style="display:none;top:80px;left:50%;transform:translateX(-50%);color:#f8fafc;background:#0f172a">
+  <b>Your account</b><input id="cm-name" class="cm-in" placeholder="Username (not your real name)" maxlength="20">
+  <input id="cm-age" class="cm-in" type="number" min="4" max="120" placeholder="Age (new accounts only)">
+  <button class="cm-btn" id="cm-new"><i data-lucide="user-plus" class="inline w-4 h-4"></i> Create account</button> <button class="cm-btn" id="cm-go"><i data-lucide="log-in" class="inline w-4 h-4"></i> Sign in</button><p id="cm-msg" class="text-xs"></p>
+</div>
+<button class="cm-btn" id="cm-fr-open" style="display:none;position:fixed;left:16px;bottom:72px;z-index:55"><i data-lucide="users" class="inline w-4 h-4"></i> Friends</button>
+<div id="cm-fr" class="cm-pop liquid-glass space-y-3" style="display:none;left:4vw;bottom:125px;max-height:60vh;overflow:auto">
+  <b>Friends</b><input id="cm-to" class="cm-in" placeholder="Friend's username">
+  <button class="cm-btn" id="cm-send"><i data-lucide="user-plus" class="inline w-4 h-4"></i> Send request</button><p id="cm-fmsg" class="text-xs"></p><div id="cm-list" class="space-y-2 text-sm"></div>
+</div>
+<button class="cm-btn" id="cm-ai-open" style="position:fixed;right:16px;bottom:72px;z-index:55"><i data-lucide="lightbulb" class="inline w-4 h-4"></i> Hint</button>
+<div id="cm-ai" class="cm-pop liquid-glass space-y-3" style="display:none;right:4vw;bottom:125px">
+  <b>Lesson hint</b><p id="cm-ans" class="text-sm" style="white-space:pre-wrap"></p>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const general='Output,Comments,Variables,Numbers,Text,Booleans,Operators,Input,If statements,Else branches,Loops,While loops,Functions,Parameters,Return values,Lists,Indexing,Searching,Sorting,Key-value data,Scope,Errors,Debugging,Files,Modules,Objects,Methods,Recursion,Testing,Mini project';
+const special={
+HTML:'Page structure,Headings,Paragraphs,Links,Images,Unordered lists,Ordered lists,Tables,Forms,Inputs,Labels,Buttons,Semantic tags,Header and footer,Navigation,Sections,Articles,Attributes,IDs and classes,Audio,Video,Iframes,Metadata,Accessibility,Alt text,Form validation,Entities,Comments,Responsive viewport,Mini project',
+CSS:'Selectors,Colours,Fonts,Text styling,Box model,Margin,Padding,Borders,Backgrounds,Width and height,Display,Position,Flex direction,Flex alignment,Grid columns,Grid areas,Gap,Units,Media queries,Specificity,Cascade,Pseudo-classes,Pseudo-elements,Transitions,Transforms,Animations,Variables,Shadows,Accessibility,Mini project',
+SQL:'SELECT,Columns,WHERE,Comparisons,AND and OR,ORDER BY,LIMIT,DISTINCT,LIKE,IN,BETWEEN,NULL,COUNT,SUM and AVG,MIN and MAX,GROUP BY,HAVING,INNER JOIN,LEFT JOIN,Subqueries,INSERT,UPDATE,DELETE,CREATE TABLE,Data types,Primary keys,Foreign keys,Indexes,Views,Mini project'};
+const langs={Python:'print("Hello")',JavaScript:'console.log("Hello");',TypeScript:'console.log("Hello");',HTML:'<h1>Hello</h1>',CSS:'h1 { color: teal; }',Java:'System.out.println("Hello");',C:'printf("Hello");','C++':'std::cout << "Hello";','C#':'Console.WriteLine("Hello");',Go:'fmt.Println("Hello")',Rust:'println!("Hello");',Swift:'print("Hello")',Kotlin:'println("Hello")',Ruby:'puts "Hello"',PHP:'echo "Hello";',SQL:"SELECT 'Hello';"};
+let hintFor=null;
+const tips=['Tip: type the example yourself instead of copying it.','Tip: write your guess down before you check it.','Tip: change one thing at a time.','Tip: start tiny, then add one feature.','Tip: plan the steps in comments first.'];
+const hints={
+general:'Use your language\'s print or log command to show a value.|A comment explains why. The computer ignores it.|Give a value a clear name, then use the name.|Try whole numbers and decimals. Watch how division behaves.|Text goes in quotes. Try joining two pieces.|A boolean is only true or false. Comparisons make them.|Use brackets to control the order of a calculation.|Input often arrives as text, so convert it before doing maths.|The code inside runs only when the condition is true.|Else catches every case the condition missed.|Use a for loop to repeat once per item or number.|Change something inside the loop, or it will never stop.|Name a function after what it does, then call it.|Parameters are the names for the values you pass in.|Return hands a value back. Printing only shows it.|A list keeps many values in order. Add one, then read them all.|In most languages the first position is 0.|Check each item in turn and stop when you find a match.|Try the built-in sort first, then check the order.|Look a value up by its name instead of its position.|A variable made inside a block may not exist outside it.|Read the first error line and its line number.|Print values along the way to find where they go wrong.|Check the file exists, and close it when you finish.|Put related code in its own file and import it.|An object groups data that belongs together.|A method is a function that belongs to an object or type.|Write the stopping case first, then call the function with a smaller input.|Test a normal value, an empty one and an unusual one.|List the features, then build and test one at a time.',
+HTML:'Start with html, head and body.|Use h1 once, then h2 and h3 in order.|Wrap each paragraph in p tags.|Use an a tag with an href address.|An img needs src and alt.|Use ul with li items.|Use ol when order matters.|Rows are tr, headings th, cells td.|A form wraps the fields a person fills in.|Pick the input type that fits, such as email or number.|Match the label for value to the input id.|Use button for actions and links for going somewhere.|Choose tags that describe the content.|Put header at the top and footer at the bottom.|Put your main links inside nav.|A section groups one topic.|An article should make sense on its own.|Attributes go inside the opening tag.|An id is unique. A class can be shared.|Add the controls attribute.|Add controls and a width.|An iframe shows another page. Give it a title.|Meta tags go in the head.|Check you can use the page with only a keyboard.|Describe what the picture tells the reader.|Try required, minlength or pattern.|Write the less than sign as an entity: &lt;|Comments start with a less than sign, then an exclamation mark and two dashes.|Add the viewport meta tag in the head.|Sketch the page first, then add one section at a time.',
+CSS:'A selector picks which elements to style.|Try names, hex codes or rgb values.|List a fallback font after your first choice.|Try text-align, line-height and letter-spacing.|Content, padding, border, margin: from inside out.|Margin is space outside the border.|Padding is space inside the border.|A border needs a width, style and colour.|Try a colour, then a gradient.|Use max-width so boxes can shrink.|Compare block, inline and none.|An absolute element is placed against its positioned parent.|flex-direction sets row or column.|justify-content works along the main axis, align-items across it.|Set grid-template-columns with fr units.|Name areas, then assign each element to one.|gap adds space between items only.|Try rem for text and % for widths.|Change the layout at a chosen screen width.|The more specific selector wins.|With equal specificity, the later rule wins.|Try :hover and :focus-visible.|::before and ::after need a content value.|Set the transition on the normal state.|Try translate, rotate and scale.|Define keyframes, then name them in animation.|Declare --name values and read them with var().|Set x offset, y offset, blur and colour.|Keep strong contrast and visible focus.|Style the layout first, then the details.',
+SQL:'SELECT chooses what to show, FROM says which table.|List the column names, separated by commas.|WHERE filters rows.|Try =, <>, greater than and less than.|Use brackets when mixing AND with OR.|Add DESC for largest first.|LIMIT caps the number of rows.|DISTINCT removes duplicate rows.|The % sign matches any run of characters.|IN checks against a list of values.|BETWEEN includes both ends.|Use IS NULL, not = NULL.|COUNT(*) counts rows.|Use these on number columns.|They work on numbers, text and dates.|One result row for each group.|HAVING filters groups after grouping.|Only rows that match in both tables appear.|Every left row stays, with NULL where nothing matches.|Put a query in brackets inside another.|Name the columns, then give matching values.|Write the WHERE first, or every row changes.|Run a SELECT with the same WHERE before deleting.|Give each column a name and a type.|Pick number, text or date types that fit.|A primary key identifies one row.|A foreign key points to a row in another table.|Index columns you search often.|A view is a saved query.|Design two small tables, then ask questions of them.'};
+const stages=[['Learn','Read about {t}, then write the smallest example you can.'],['Predict','Write a short {t} example, predict the result, then check it.'],['Fix','Write a {t} example, break it on purpose, then repair it.'],['Build','Use {t} to make something about your favourite topic.'],['Challenge','Solve a {t} task from memory, without copying earlier work.']];
+let user=null,lang='Python',n=0;
+let lessonPassed=false;
+window.__cmCtx=()=>({user,lang,n,topic:topic(n),stage:stages[n%5][0],hintFor,general,special,hints,tips,langs});
+const icons={Python:'bot',JavaScript:'zap',TypeScript:'file-type',HTML:'code-xml',CSS:'palette',Java:'coffee',C:'cpu','C++':'circuit-board','C#':'hash',Go:'rocket',Rust:'cog',Swift:'bird',Kotlin:'smartphone',Ruby:'gem',PHP:'globe',SQL:'database'};
+const draw=()=>window.lucide&&lucide.createIcons();
+const show=(id,on)=>$(id).style.display=on?'':'none';
+const say=t=>$('cm-msg').textContent=t;
+const clean=v=>v.normalize('NFKC').trim().replace(/\s+/g,' ');
+const idOf=v=>clean(v).toLowerCase();
+const users=()=>Object.assign(Object.create(null),get('cm_users',{}));
+
+const stageChecks={
+  Learn:(t,h)=>[
+    {q:'What is the goal of the Learn stage for "'+t+'"?',opts:['Write the smallest working example to see how it behaves','Skip writing code and jump to big projects','Delete the topic completely'],ans:0,ok:'Right — start with a tiny example so you see how '+t+' works.',bad:'In Learn mode, start by writing the smallest example you can.'},
+    {q:'Quick hint check for '+t+':',opts:[h,'Ignore error messages','Copy code without reading it'],ans:0,ok:'Spot on — keeping this rule in mind makes '+t+' much clearer.',bad:'Re-read the core idea for '+t+': '+h}
+  ],
+  Predict:(t,h)=>[
+    {q:'What is the right order in a Predict lesson on "'+t+'"?',opts:['Write a short example, predict the output, then run and compare','Run code blindly without guessing first','Only read theory'],ans:0,ok:'Nice — predicting first trains your mental model of '+t+'.',bad:'Predict first, then check your guess against the actual result.'},
+    {q:'If your prediction for '+t+' does not match the result, what should you do?',opts:['Check what changed and update your mental model','Assume the computer is broken','Skip to lesson 150'],ans:0,ok:'Exact — mismatches show where your assumption about '+t+' needs updating.',bad:'Use the difference to spot what happened with '+t+'. Hint: '+h}
+  ],
+  Fix:(t,h)=>[
+    {q:'Why break a '+t+' example on purpose in the Fix stage?',opts:['To see what a real mistake looks like and practice fixing it','To leave broken code in your notes','To avoid testing'],ans:0,ok:'Great — seeing how '+t+' breaks helps you fix bugs faster later.',bad:'Breaking it on purpose helps you recognize and fix errors in '+t+'.'},
+    {q:'What helps most when fixing '+t+' code?',opts:['Read the error/output, change one thing at a time, and re-test','Change ten lines randomly at once','Erase everything immediately'],ans:0,ok:'Clean debugging — changing one thing at a time isolates the fix.',bad:'Keep changes focused. Hint: '+h}
+  ],
+  Build:(t,h)=>[
+    {q:'How should you approach a Build lesson using "'+t+'"?',opts:['Pick a topic you like, build one small piece at a time, and test often','Build the entire app before testing anything','Avoid using '+t+''],ans:0,ok:'Smart — building feature by feature keeps '+t+' manageable.',bad:'Start small and test as you add features using '+t+'.'},
+    {q:'Key practice for '+t+' while building:',opts:[h,'Never look at your code again','Guess instead of checking'],ans:0,ok:'Locked in — applying that keeps your '+t+' build solid.',bad:'Remember this for '+t+': '+h}
+  ],
+  Challenge:(t,h)=>[
+    {q:'What makes a Challenge lesson on "'+t+'" work best?',opts:['Trying it from memory first, then using hints only if stuck','Copying old code line-for-line right away','Skipping straight to the answer'],ans:0,ok:'Strong recall — trying from memory builds real skill in '+t+'.',bad:'Try from memory first so you test what you actually know about '+t+'.'},
+    {q:'Check your key takeaway for '+t+':',opts:[h,'Memorize random trivia only','Rush without checking'],ans:0,ok:'Nice — you nailed the core rule for '+t+'.',bad:'Review this takeaway for '+t+': '+h}
+  ]
+};
+
+function getLessonCheck(l,i){
+  const t=topic(i),st=stages[i%5][0];
+  const set_=special[l]?l:'general',idx=Math.floor(i/5);
+  const h=hints[set_].split('|')[idx]||'Test a small example and check the result.';
+  const qs=stageChecks[st]||stageChecks.Learn;
+  const qItem=qs[i%qs.length];
+  const starter=langs[l]||'';
+  const reqToken=starter.split(/\s|\(/)[0]||'';
+  return {st,t,h,qItem,starter,reqToken};
+}
+
+function updateLessonBadge(done){
+  const b=$('lesson-pass-status');if(!b)return;
+  if(done){b.textContent='Completed (+10 XP)';b.className='px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';return}
+  if(lessonPassed){b.textContent='Self-Check Passed — Ready to Mark Done';b.className='px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';return}
+  b.textContent='Complete Self-Check Below';b.className='px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+}
+function gradeSelfCheck(){
+  const chk=getLessonCheck(lang,n);
+  const codeVal=($('cm-code')?$('cm-code').value:'').trim();
+  const box=$('cm-grade');if(!box)return;
+
+  if(!codeVal||codeVal.length<2){
+    lessonPassed=false;
+    box.className='p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs sm:text-sm text-rose-300';
+    box.textContent='Type your '+lang+' answer in the box above first.';
+    updateLessonBadge(get(key(),[]).includes(n));
+    return;
+  }
+
+  // Strict syntax rules: require exact structure + quoted strings/values
+  const syntaxRules={
+    Python:/^print\s*\(\s*(['"]).+?\1\s*\)\s*$/,
+    JavaScript:/^console\.log\s*\(\s*(['"`]).+?\1\s*\)\s*;?\s*$/,
+    TypeScript:/^console\.log\s*\(\s*(['"`]).+?\1\s*\)\s*;?\s*$/,
+    HTML:/^<([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>.+<\/\1>\s*$/,
+    CSS:/^[a-zA-Z.#*\-[\]="'\s:>+~]+\{\s*[a-zA-Z-]+\s*:\s*[^;{}]+\s*;?\s*\}\s*$/,
+    Java:/^System\.out\.println\s*\(\s*".+?"\s*\)\s*;\s*$/,
+    C:/^printf\s*\(\s*".+?"\s*\)\s*;\s*$/,
+    'C++':/^std::cout\s*<<\s*".+?"\s*;\s*$/,
+    'C#':/^Console\.WriteLine\s*\(\s*".+?"\s*\)\s*;\s*$/,
+    Go:/^fmt\.Println\s*\(\s*".+?"\s*\)\s*$/,
+    Rust:/^println!\s*\(\s*".+?"\s*\)\s*;\s*$/,
+    Swift:/^print\s*\(\s*".+?"\s*\)\s*$/,
+    Kotlin:/^println\s*\(\s*".+?"\s*\)\s*$/,
+    Ruby:/^puts\s+(['"]).+?\1\s*$/,
+    PHP:/^echo\s+(['"]).+?\1\s*;\s*$/,
+    SQL:/^SELECT\s+['"][^'"]+['"]\s*;?\s*$/i
+  };
+
+  const rule=syntaxRules[lang];
+  const hasSyntax=rule?rule.test(codeVal):(chk.reqToken?codeVal.includes(chk.reqToken):true);
+  if(!hasSyntax){
+    lessonPassed=false;
+    box.className='p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs sm:text-sm text-rose-300';
+    box.innerHTML='Not quite — check your exact '+lang+' syntax, quotes, and brackets (example: <code>'+chk.starter+'</code>). Hint: '+chk.h;
+    updateLessonBadge(get(key(),[]).includes(n));
+    return;
+  }
+
+  lessonPassed=true;
+  if(window.recordStreakActivity)window.recordStreakActivity('Correct answer');
+  box.className='p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-300';
+  box.innerHTML='<b>Correct!</b> Valid '+lang+' syntax. Your daily streak is active — click <b>Mark done +10 XP</b>.';
+  updateLessonBadge(get(key(),[]).includes(n));
+}
+
+
+function session(id){
+  user=(typeof id==='string'&&users()[id])||null;set('cm_user',user?id:null);
+  show('cm-gate',!user);show('cm-login',!user);show('cm-fr-open',!!user);show('cm-fr',false);say('');$('cm-fmsg').textContent='';
+  apply();
+}
+function friends(){
+  const me=idOf(user.name),all=get('cm_requests',[]),list=$('cm-list');list.textContent='';
+  all.forEach((f,i)=>{
+    if(f.from!==me&&f.to!==me)return;
+    const mine=f.from===me,other=users()[mine?f.to:f.from];if(!other)return;
+    const row=document.createElement('div'),t=document.createElement('p');
+    t.textContent=other.name+': '+(f.status==='accepted'?'friends':f.status==='declined'?'declined':mine?'waiting':'wants to be friends');row.appendChild(t);
+    if(!mine&&f.status==='pending')[['accepted','Accept'],['declined','Decline']].forEach(([st,label])=>{
+      const b=document.createElement('button');b.className='cm-btn mr-2';b.textContent=label;
+      b.onclick=()=>{all[i].status=st;set('cm_requests',all);friends()};row.appendChild(b)});
+    list.appendChild(row)});
+  if(!list.children.length)list.textContent='No requests yet.';
+}
+const key=()=>'cm_done_'+(user?user.name:'guest')+'_'+lang;
+const topic=i=>(special[lang]||general).split(',')[Math.floor(i/5)];
+const title=i=>(i+1)+'. '+stages[i%5][0]+': '+topic(i);
+function path(){
+  $('curr-lang-title').textContent=lang+' Learning Path';
+  const done=get(key(),[]);$('curr-lang-desc').textContent=done.length+' of 150 lessons done';
+  const list=$('curriculum-list');list.innerHTML='';
+  for(let i=0;i<150;i++){const b=document.createElement('button');b.className='p-4 rounded-2xl liquid-glass text-left text-sm font-semibold';b.textContent=(done.includes(i)?'✅ ':'')+title(i);b.onclick=()=>lesson(i);list.appendChild(b)}
+}
+function lesson(i){
+  n=i;hintFor=[lang,i];
+  const alreadyDone=get(key(),[]).includes(i);
+  lessonPassed=alreadyDone;
+  show('cm-ai',false);navigateTo('lesson');
+  $('lesson-badge').textContent=lang+' · Lesson '+(i+1)+' of 150 · '+stages[i%5][0];
+  $('lesson-title').textContent=lang+' · '+title(i);
+  $('lesson-desc').textContent=stages[i%5][1].replace('{t}',topic(i))+' Starter: '+langs[lang];
+  updateLessonBadge(alreadyDone);
+  let w=$('cm-work');
+  if(!w){
+    w=document.createElement('div');w.id='cm-work';w.className='space-y-4';
+    w.innerHTML='<div class="p-5 rounded-3xl liquid-glass space-y-3"><div class="text-xs font-mono uppercase text-cyan-400">1. Try Your Snippet</div><textarea id="cm-code" class="cm-in font-mono" rows="6" placeholder="Type your answer here..."></textarea></div>'
+      +'<div id="cm-quiz" class="p-5 rounded-3xl liquid-glass space-y-3"></div>'
+      +'<div id="cm-grade" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm"></div>'
+      +'<div class="flex flex-wrap gap-2"><button type="button" class="cm-btn" id="cm-prev">Previous</button> <button type="button" class="cm-btn" style="background:#0891b2" id="cm-check">Check My Answer</button> <button type="button" class="cm-btn" style="background:#059669" id="cm-done">Mark done +10 XP</button> <button type="button" class="cm-btn" id="cm-next">Next</button></div>';
+    $('view-lesson').appendChild(w);
+    $('cm-prev').onclick=()=>n>0&&lesson(n-1);
+    $('cm-next').onclick=()=>n<149&&lesson(n+1);
+    $('cm-check').onclick=gradeSelfCheck;
+    $('cm-done').onclick=()=>{
+      if(!lessonPassed&&!get(key(),[]).includes(n)){
+        gradeSelfCheck();
+        if(!lessonPassed)return;
+      }
+      const d=get(key(),[]);
+      const isNew=!d.includes(n);
+      if(isNew){
+        d.push(n);set(key(),d);
+        const x=get('cm_xp_total',0)+10;set('cm_xp_total',x);$('global-xp').textContent=x+' XP';
+        path();
+      }
+      if(window.recordStreakActivity)window.recordStreakActivity('Lesson completed');
+      updateLessonBadge(true);
+    };
+  }
+  const chk=getLessonCheck(lang,i);
+  const qBox=$('cm-quiz');
+  if(qBox)qBox.style.display='none';
+  const gBox=$('cm-grade');
+  if(alreadyDone){
+    gBox.className='p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-300';
+    gBox.textContent='You already completed this lesson.';
+  }else{
+    gBox.className='hidden p-3.5 rounded-2xl text-xs sm:text-sm';
+    gBox.textContent='';
+  }
+  $('cm-code').value='';
+}
+window.openLanguage=l=>{lang=l;path();navigateTo('curriculum')};
+function apply(){document.body.classList.toggle('kid',!!(user&&user.kid));$('cm-auth').textContent=user?'Sign out ('+user.name+')':'Sign in';path()}
+document.addEventListener('DOMContentLoaded',()=>{
+  const g=$('language-grid');g.innerHTML='';
+  Object.keys(langs).forEach(l=>{const b=document.createElement('button');b.className='p-5 rounded-2xl liquid-glass text-left';b.innerHTML='<i data-lucide="'+icons[l]+'" class="w-8 h-8 mb-2 text-indigo-500"></i><h3 class="text-lg font-extrabold"></h3><p class="text-xs">150 lessons</p>';b.querySelector('h3').textContent=l;b.onclick=()=>openLanguage(l);g.appendChild(b)});
+  const theme=get('cm_dark',true);document.documentElement.classList.toggle('dark',theme);
+  const old=window.toggleTheme;window.toggleTheme=()=>{old();set('cm_dark',document.documentElement.classList.contains('dark'))};
+  const a=document.createElement('button');a.id='cm-auth';a.className='cm-btn text-xs';$('global-xp').closest('header').querySelector('.shrink-0').appendChild(a);
+  a.onclick=()=>session(null);
+  $('cm-new').onclick=()=>{
+    const name=clean($('cm-name').value),id=idOf(name),age=+$('cm-age').value,all=users();
+    if(!name)return say('Enter a username.');
+    if(all[id])return say('That username is taken. Sign in or pick another.');
+    if(!(age>=4&&age<=120))return say('Enter your age.');
+    all[id]={name,kid:age<12};set('cm_users',all);session(id)};
+  $('cm-go').onclick=()=>{const id=idOf($('cm-name').value);if(users()[id])session(id);else say('No account with that name. Create one first.')};
+  $('cm-fr-open').onclick=()=>{const on=!!$('cm-fr').style.display;show('cm-fr',on);if(on)friends()};
+  $('cm-send').onclick=()=>{
+    const me=idOf(user.name),to=idOf($('cm-to').value),out=$('cm-fmsg'),all=get('cm_requests',[]);
+    if(to===me)return out.textContent="That's you.";
+    if(!users()[to])return out.textContent='No user with that name on this device.';
+    if(all.some(f=>(f.from===me&&f.to===to)||(f.from===to&&f.to===me)))return out.textContent='There is already a request between you.';
+    all.push({from:me,to,status:'pending'});set('cm_requests',all);out.textContent='Request sent.';friends()};
+  $('cm-ai-open').onclick=()=>{
+    const on=!!$('cm-ai').style.display;show('cm-ai',on);if(!on)return;
+    const out=$('cm-ans');
+    if(!hintFor){out.textContent='Open a lesson first, then press Hint.';return}
+    const [l,i]=hintFor,set_=special[l]?l:'general',t=Math.floor(i/5);
+    out.textContent=(special[l]||general).split(',')[t]+'\n\n'+hints[set_].split('|')[t]+'\n\n'+tips[i%5];
+  };
+  session(get('cm_user',null));
+  draw();
+});
+})();
+</script>
+<style>
+.cm-tab-panel-active{animation:cmTabPanelIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes cmPop{from{opacity:0;translate:0 14px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+.cm-pop,#cm-gate{animation:cmPop .35s cubic-bezier(.22,1,.36,1)}
+button,input,textarea,.liquid-glass{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s,transform .2s}
+body{transition:background-color .35s,color .35s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="cm-glow" aria-hidden="true"></div>
+<style>
+#cm-glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;z-index:57;opacity:0;transition:opacity .3s;background:radial-gradient(circle,rgba(99,102,241,.22),rgba(6,182,212,.1) 40%,transparent 70%)}
+.dark #cm-glow{background:radial-gradient(circle,rgba(34,211,238,.2),rgba(129,140,248,.1) 40%,transparent 70%);mix-blend-mode:screen}
+</style>
+<script>
+(function(){
+  const glow=document.getElementById('cm-glow');
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+    glow.style.opacity=1;
+  });
+  document.documentElement.addEventListener('mouseleave',()=>glow.style.opacity=0);
+})();
+</script>
+<!-- MOCHI MASCOT -->
+<style>
+#cm-ai,#cm-ai-open{display:none!important}
+#mochi{position:fixed;right:14px;bottom:72px;z-index:56;display:flex;flex-direction:column;align-items:flex-end}
+#mochi-bubble{width:min(320px,86vw);max-height:380px;padding:12px;border-radius:22px;margin-bottom:6px;background:#fff;color:#1e293b;border:3px solid var(--buddy);box-shadow:0 10px 30px #0003;font-size:13px;display:flex;flex-direction:column;gap:8px}
+#mochi-bubble[hidden]{display:none!important}
+#mochi-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;max-height:220px;padding-right:2px}
+.mochi-msg{padding:8px 11px;border-radius:14px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.mochi-msg.bot{background:#f1f5f9;color:#0f172a;align-self:flex-start}
+.mochi-msg.usr{background:#4f46e5;color:#fff;align-self:flex-end}
+#mochi-form{display:flex;gap:6px;margin-top:2px}
+#mochi-input{flex:1;min-width:0;padding:7px 10px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px}
+#mochi-send{padding:7px 11px;border-radius:12px;border:0;background:#4f46e5;color:#fff;font-weight:700;font-size:12px;cursor:pointer}
+#mochi-face{width:110px;background:none;border:0!important;animation:mochiFloat 3s ease-in-out infinite}
+#mochi svg,#mochi-preview svg{width:100%;overflow:visible}
+.mochi-blink{transform-origin:60px 66px;animation:mochiBlink 4s infinite}
+.mochi-zzz{animation:mochiZ 2s ease-in-out infinite}
+.mochi-happy{animation:mochiHop .6s!important}
+@keyframes mochiFloat{50%{translate:0 -7px}}
+@keyframes mochiBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mochiZ{50%{opacity:.3;translate:3px -5px}}
+@keyframes mochiHop{30%{translate:0 -20px;scale:.95 1.08}60%{translate:0 0;scale:1.1 .9}}
+.mochi-opt{padding:8px 14px;border-radius:999px;border:2px solid #94a3b855;font-weight:700;font-size:13px}
+.mochi-opt.on{border-color:#6366f1;background:#6366f133}
+</style>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const colours={Peach:'#ffb4a2',Mint:'#9ee6c4',Sky:'#a5d8ff',Lilac:'#d0bfff',Lemon:'#ffe27a',Pink:'#ffadd2'};
+  const hats={None:'',
+    Bow:'<path d="M78 24l-16-9v19zM78 24l16-9v19z" fill="#f43f5e"/><circle cx="78" cy="24" r="5" fill="#be123c"/>',
+    Crown:'<path d="M42 24l-3-24 12 11 9-16 9 16 12-11-3 24z" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>',
+    Wizard:'<path d="M36 27L62-9l22 36z" fill="#6366f1"/><ellipse cx="60" cy="27" rx="32" ry="5" fill="#4f46e5"/><circle cx="61" cy="11" r="3" fill="#fde047"/>',
+    Headphones:'<path d="M20 62C16 8 104 8 100 62" fill="none" stroke="#334155" stroke-width="6"/><rect x="11" y="52" width="14" height="26" rx="7" fill="#334155"/><rect x="95" y="52" width="14" height="26" rx="7" fill="#334155"/>'};
+
+  let look={name:'Mochi',colour:'Peach',hat:'Bow'},awake=false;
+  try{Object.assign(look,JSON.parse(localStorage.getItem('cm_mochi'))||{})}catch(e){}
+
+  function svg(open){
+    const c=colours[look.colour]||colours.Peach;
+    const eyes=open
+      ?'<g class="mochi-blink"><g class="mochi-eyes"><ellipse cx="43" cy="66" rx="8" ry="10" fill="#2b2233"/><ellipse cx="77" cy="66" rx="8" ry="10" fill="#2b2233"/><circle cx="46" cy="62" r="3.5" fill="#fff"/><circle cx="80" cy="62" r="3.5" fill="#fff"/><circle cx="41" cy="71" r="1.5" fill="#fff"/><circle cx="75" cy="71" r="1.5" fill="#fff"/></g></g>'
+      :'<path d="M35 66q8 7 16 0M69 66q8 7 16 0" fill="none" stroke="#2b2233" stroke-width="3.5" stroke-linecap="round"/><text class="mochi-zzz" x="100" y="28" font-size="16" font-weight="800" fill="#818cf8">z z</text>';
+    return '<svg viewBox="0 -12 120 128" aria-hidden="true">'+
+      '<circle cx="29" cy="36" r="14" fill="'+c+'"/><circle cx="91" cy="36" r="14" fill="'+c+'"/>'+
+      '<path d="M60 22C96 22 110 50 110 76s-18 34-50 34-50-8-50-34 14-54 50-54z" fill="'+c+'"/>'+
+      '<ellipse cx="42" cy="40" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 42 40)"/>'+
+      '<ellipse cx="29" cy="79" rx="9" ry="5" fill="#ff6b8b" opacity=".45"/><ellipse cx="91" cy="79" rx="9" ry="5" fill="#ff6b8b" opacity=".45"/>'+
+      eyes+
+      '<path d="M53 79q3.5 5 7 0q3.5 5 7 0" fill="none" stroke="#2b2233" stroke-width="2.5" stroke-linecap="round"/>'+
+      (hats[look.hat]||'')+'</svg>';
+  }
+
+  // Floating mascot with chat
+  const box=document.createElement('div');
+  box.id='mochi';
+  box.innerHTML='<div id="mochi-bubble" hidden>'+
+    '<div id="mochi-log"></div>'+
+    '<form id="mochi-form"><input id="mochi-input" type="text" placeholder="Ask Mochi about this lesson..." autocomplete="off"><button type="submit" id="mochi-send">Send</button></form>'+
+    '</div><button type="button" id="mochi-face"></button>';
+  document.body.appendChild(box);
+
+  function addChatMsg(role,text){
+    const log=$('mochi-log');if(!log)return;
+    const d=document.createElement('div');
+    d.className='mochi-msg '+(role==='usr'?'usr':'bot');
+    d.textContent=text;
+    log.appendChild(d);
+    log.scrollTop=log.scrollHeight;
+  }
+
+  function replyFromMochi(raw){
+    const q=raw.trim();
+    const low=q.toLowerCase();
+    const ctx=window.__cmCtx?window.__cmCtx():{};
+    const t=ctx.topic||'this topic';
+    const st=ctx.stage||'Learn';
+    const allLangs=ctx.langs||{};
+
+    // Detect if the user explicitly named a programming language in their message
+    const langAliases={
+      python:['\\bpython\\b','\\bpy\\b'],
+      javascript:['\\bjava\\s*script\\b','\\bjs\\b'],
+      typescript:['\\btype\\s*script\\b','\\bts\\b'],
+      html:['\\bhtml\\b'],
+      css:['\\bcss\\b'],
+      java:['\\bjava\\b(?!\\s*script)'],
+      c:['\\bc\\b'],
+      'c++':['c\\+\\+','\\bcpp\\b'],
+      'c#':['c#','\\bcsharp\\b'],
+      go:['\\bgo\\b','\\bgolang\\b'],
+      rust:['\\brust\\b'],
+      swift:['\\bswift\\b'],
+      kotlin:['\\bkotlin\\b'],
+      ruby:['\\bruby\\b'],
+      php:['\\bphp\\b'],
+      sql:['\\bsql\\b']
+    };
+
+    // Match mentioned languages; if the user says "not <lang>", ignore that excluded language
+    const excludedLangs=new Set();
+    for(const [langName,patterns] of Object.entries(langAliases)){
+      if(patterns.some(pat=>new RegExp('(?:not|no|instead of|rather than)\\s+'+pat,'i').test(q))){
+        excludedLangs.add(langName);
+      }
+    }
+
+    let mentionedLang=null;
+    for(const [langName,patterns] of Object.entries(langAliases)){
+      if(excludedLangs.has(langName))continue;
+      const matchedKey=Object.keys(allLangs).find(k=>k.toLowerCase()===langName.toLowerCase());
+      if(matchedKey&&patterns.some(pat=>new RegExp(pat,'i').test(q))){
+        mentionedLang=matchedKey;
+        break;
+      }
+    }
+
+    // Remember the language picked in chat so follow-ups like "i meant java" or "show example" stay on it
+    if(mentionedLang){
+      window._mochiActiveLang=mentionedLang;
+    }
+    const l=mentionedLang
+      ||(!excludedLangs.has((window._mochiActiveLang||'').toLowerCase())&&window._mochiActiveLang)
+      ||(!excludedLangs.has((ctx.lang||'').toLowerCase())&&ctx.lang)
+      ||'JavaScript';
+    const set_=ctx.special&&ctx.special[l]?l:'general';
+    const hList=ctx.hints&&ctx.hints[set_]?ctx.hints[set_].split('|'):[];
+    const hintText=hList[Math.floor((ctx.n||0)/5)]||'Start with a small example and test one change at a time.';
+    const tipText=ctx.tips&&ctx.tips.length?ctx.tips[(ctx.n||0)%ctx.tips.length]:'Tip: type your snippet and run a quick check.';
+
+    // Track recent Mochi replies so the same fallback line isn't repeated back-to-back
+    window._mochiRecent=window._mochiRecent||[];
+    const pickUnique=(list)=>{
+      const fresh=list.filter(item=>!window._mochiRecent.includes(item));
+      const choice=(fresh.length?fresh:list)[Math.floor(Math.random()*(fresh.length?fresh.length:list.length))];
+      window._mochiRecent.push(choice);
+      if(window._mochiRecent.length>6)window._mochiRecent.shift();
+      return choice;
+    };
+
+    const langPrintExamples={
+      Python:'print("Hello")',
+      JavaScript:'console.log("Hello");',
+      TypeScript:'console.log("Hello");',
+      HTML:'<h1>Hello</h1>',
+      CSS:'h1 { color: teal; }',
+      Java:'System.out.println("Hello");',
+      C:'printf("Hello");',
+      'C++':'std::cout << "Hello";',
+      'C#':'Console.WriteLine("Hello");',
+      Go:'fmt.Println("Hello")',
+      Rust:'println!("Hello");',
+      Swift:'print("Hello")',
+      Kotlin:'println("Hello")',
+      Ruby:'puts "Hello"',
+      PHP:'echo "Hello";',
+      SQL:"SELECT 'Hello';"
+    };
+
+    if(/how are you|how's your day|hows your day|do you have feelings/.test(low)){
+      return "I'm an offline study buddy, so I don't have days or feelings—but I'm ready to help with "+l+" ("+t+")!";
+    }
+    if(/^(hi|hello|hey|yo|sup|ello|hwllo|hllo|helo|helllo)\b/.test(low)){
+      return pickUnique([
+        "Hey! We're on "+l+" — "+t+" ("+st+"). Ask for a hint, starter code, or explain what you want to test.",
+        "Hi there! Need a clue for "+t+" in "+l+" or want to see how the syntax works?"
+      ]);
+    }
+    if(mentionedLang&&!/\b(print|output|log|console|example|starter|code|snippet|show me|write|hint|stuck|help|clue)\b/.test(low)){
+      const sample=langPrintExamples[l]||(allLangs[l]||'');
+      return "Switched to "+l+" for "+t+" ("+st+")! Starter example:\n"+sample+"\n\n"+hintText;
+    }
+    if(/hint|stuck|help|clue|don't get|dont get|confused/.test(low)){
+      return pickUnique([
+        "Clue for "+t+" ("+l+"): "+hintText+" "+tipText,
+        "Try breaking "+t+" into one tiny step first: "+hintText
+      ]);
+    }
+    if(/example|starter|code|snippet|show me|write/.test(low)){
+      const s=langPrintExamples[l]||(allLangs[l]||'');
+      return "Here is a "+l+" example for "+t+":\n"+s+"\n\nSwap the text or value inside and hit Check My Answer.";
+    }
+    if(/print|output|log|console/.test(low)){
+      const sample=langPrintExamples[l]||(allLangs[l]||'');
+      if(l==='Java')return 'In Java, print text inside double quotes using System.out.println("Hello"); with a semicolon at the end.';
+      if(l==='Python')return 'In Python, put text in quotes inside print(), like print("Hello"). Don\'t forget both parentheses and matching quotes.';
+      if(l==='JavaScript'||l==='TypeScript')return 'In '+l+', use console.log("Hello"); with quotes around text and matching parentheses.';
+      return 'In '+l+', try '+sample+' and make sure quotes, brackets, and syntax match.';
+    }
+    if(/variable|var|const|let|string|int|number|bool|boolean|list|array|loop|if|function/.test(low)){
+      return "For "+l+" ("+t+"): make sure your syntax matches "+l+" (quotes around text, matching brackets/parentheses, and no missing symbols). "+hintText;
+    }
+    if(/stage|learn|predict|fix|build|challenge/.test(low)){
+      return "You're in the "+st+" stage for "+t+". "+hintText;
+    }
+    if(/friend|crush|like me|mad at me|fair|unfair|astrology|zodiac/.test(low)){
+      return "I can't read people's feelings, judge fairness, or predict things with star signs—but I can help you with "+l+" and "+t+"!";
+    }
+
+    // Topic-aware responses that vary instead of repeating one canned sentence
+    const topicReplies=[
+      "Got it — focusing on "+l+" ("+t+")! "+hintText,
+      "Gotcha, let's stick with "+l+" for "+t+": "+hintText+" ("+tipText+")",
+      "Sure thing — in "+l+" ("+t+"), try starting small: "+hintText
+    ];
+    return pickUnique(topicReplies);
+  }
+
+  // Customise tab
+  const tab=document.createElement('button');
+  tab.type='button';tab.id='nav-mascot';
+  tab.className='px-3.5 py-2 rounded-xl text-sm font-medium';
+  tab.textContent='Mascot';
+  tab.onclick=()=>switchExtraTab('mascot');
+  document.querySelector('header nav').appendChild(tab);
+
+  const page=document.createElement('section');
+  page.setAttribute('data-extra-panel','mascot');
+  page.className='hidden';
+  page.innerHTML='<div class="max-w-xl mx-auto p-6 rounded-3xl liquid-glass space-y-4 text-center">'+
+    '<h2 class="text-2xl font-extrabold">Customise your buddy</h2>'+
+    '<div id="mochi-preview" class="w-40 mx-auto"></div>'+
+    '<input id="mochi-name" class="cm-in" maxlength="16" placeholder="Give your buddy a name">'+
+    '<p class="font-bold">Colour</p><div id="mochi-colours" class="flex flex-wrap justify-center gap-2"></div>'+
+    '<p class="font-bold">Accessory</p><div id="mochi-hats" class="flex flex-wrap justify-center gap-2"></div></div>';
+  document.querySelector('main').appendChild(page);
+
+  function choices(id,list,key){
+    $(id).innerHTML='';
+    Object.keys(list).forEach(v=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=v;
+      b.className='mochi-opt'+(look[key]===v?' on':'');
+      b.onclick=()=>{look[key]=v;draw()};
+      $(id).appendChild(b);
+    });
+  }
+  function draw(){
+    box.style.setProperty('--buddy',colours[look.colour]);
+    $('mochi-face').innerHTML=svg(awake);
+    $('mochi-face').setAttribute('aria-label','Wake '+look.name);
+    $('mochi-preview').innerHTML=svg(true);
+    choices('mochi-colours',colours,'colour');
+    choices('mochi-hats',hats,'hat');
+    try{localStorage.setItem('cm_mochi',JSON.stringify(look))}catch(e){}
+  }
+
+  $('mochi-name').value=look.name;
+  $('mochi-name').oninput=e=>{look.name=e.target.value.trim()||'Mochi';draw()};
+
+  $('mochi-face').onclick=()=>{
+    awake=!awake;draw();
+    const bubble=$('mochi-bubble');
+    bubble.hidden=!awake;
+    if(!awake)return;
+    if(!$('mochi-log').children.length){
+      $('cm-ai').style.display='none';
+      $('cm-ai-open').click();
+      addChatMsg('bot','Hi, I’m '+look.name+' (your local study helper)! ✨\n\n'+($('cm-ans').textContent||'Ask me for a hint, example, or explanation for your lesson.'));
+    }
+    $('mochi-input').focus();
+    $('mochi-face').classList.add('mochi-happy');
+    setTimeout(()=>$('mochi-face').classList.remove('mochi-happy'),600);
+  };
+
+  $('mochi-form').onsubmit=e=>{
+    e.preventDefault();
+    const inp=$('mochi-input');
+    const txt=(inp.value||'').trim();
+    if(!txt)return;
+    addChatMsg('usr',txt);
+    inp.value='';
+    setTimeout(()=>addChatMsg('bot',replyFromMochi(txt)),120);
+  };
+
+  // Eyes follow the mouse
+  addEventListener('pointermove',e=>{
+    const r=box.getBoundingClientRect();
+    const x=Math.max(-3,Math.min(3,(e.clientX-r.right+55)/80));
+    const y=Math.max(-3,Math.min(3,(e.clientY-r.bottom+55)/80));
+    document.querySelectorAll('.mochi-eyes').forEach(g=>g.setAttribute('transform','translate('+x+' '+y+')'));
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
