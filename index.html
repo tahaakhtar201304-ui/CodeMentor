@@ -844,7 +844,11 @@
         bookmarks: 'cm_bookmarks_v2',
         completedChallenges: 'cm_done_challenges_v2',
         completedLessons: 'cm_done_lessons_v2',
-        playground: 'cm_playground_v2'
+        playground: 'cm_playground_v2',
+        lastTab: 'cm_last_tab_v2',
+        lastLang: 'cm_last_lang_v2',
+        lastLesson: 'cm_last_lesson_v2',
+        tourDone: 'cm_tour_done_v2'
       };
 
       const readJson = (k, fallback) => {
@@ -884,6 +888,7 @@
 
       /* ===================== TABS / NAVIGATION ===================== */
       window.switchTab = function (tab) {
+        writeJson(KEYS.lastTab, tab);
         document.querySelectorAll('[data-panel]').forEach((el) => {
           el.classList.add('hidden');
           el.classList.remove('cm-tab-panel-active');
@@ -996,12 +1001,44 @@
         CSS: 'Selectors,Colours,Fonts,Text styling,Box model,Margin,Padding,Borders,Backgrounds,Width and height,Display,Position,Flex direction,Flex alignment,Grid columns,Grid areas,Gap,Units,Media queries,Specificity,Cascade,Pseudo-classes,Pseudo-elements,Transitions,Transforms,Animations,Variables,Shadows,Accessibility,Mini project',
         SQL: 'SELECT,Columns,WHERE,Comparisons,AND and OR,ORDER BY,LIMIT,DISTINCT,LIKE,IN,BETWEEN,NULL,COUNT,SUM and AVG,MIN and MAX,GROUP BY,HAVING,INNER JOIN,LEFT JOIN,Subqueries,INSERT,UPDATE,DELETE,CREATE TABLE,Data types,Primary keys,Foreign keys,Indexes,Views,Mini project'
       };
+      const TOPIC_TASKS = {
+        Output: 'Print a greeting message and a number to the screen.',
+        Comments: 'Add a single-line comment explaining what your code does.',
+        Variables: 'Create a variable storing your favourite game or snack and display it.',
+        Numbers: 'Add, subtract, and multiply two numbers together.',
+        Text: 'Join two pieces of text (strings) into one sentence.',
+        Booleans: 'Store true/false values and compare two numbers.',
+        Operators: 'Use arithmetic and comparison operators to compute a result.',
+        Input: 'Read or simulate user input and echo a personalised message.',
+        'If statements': 'Run a block of code only when a score is 10 or higher.',
+        'Else branches': 'Handle both passing and failing scores with an if/else branch.',
+        Loops: 'Repeat an action 5 times using a loop.',
+        'While loops': 'Count down from 5 to 1 using a while loop.',
+        Functions: 'Define a reusable function that prints a welcome message.',
+        Parameters: 'Pass a name parameter into your function and greet that person.',
+        'Return values': 'Return the sum of two numbers from a function.',
+        Lists: 'Store 3 favourite foods in a list or array.',
+        Indexing: 'Access the first and last item in a list by index.',
+        Searching: 'Check whether a target value exists inside a list.',
+        Sorting: 'Sort a list of numbers from smallest to largest.',
+        'Key-value data': 'Store a player’s name and score using key-value pairs.',
+        Scope: 'Show the difference between a local variable and an outer variable.',
+        Errors: 'Trigger a simple syntax or runtime error and read the message.',
+        Debugging: 'Print a variable before and after changing it to trace a bug.',
+        Files: 'Describe or write code to open, read, and close a text file.',
+        Modules: 'Import a built-in helper or module and use one function from it.',
+        Objects: 'Group a character’s name, level, and health into one object.',
+        Methods: 'Call a built-in method on text or a list (like uppercase or length).',
+        Recursion: 'Write a function that calls itself with a base case to count down.',
+        Testing: 'Write a quick check verifying your function returns the expected output.',
+        'Mini project': 'Combine variables, conditions, and loops into a tiny interactive program.'
+      };
       const STAGES = [
-        ['Learn', 'Read about {t}, then write the smallest example you can.'],
-        ['Predict', 'Write a short {t} example, predict the result, then check it.'],
-        ['Fix', 'Write a {t} example, break it on purpose, then repair it.'],
-        ['Build', 'Use {t} to make something about your favourite topic.'],
-        ['Challenge', 'Solve a {t} task from memory, without copying earlier work.']
+        ['Learn', 'Study the basics of {t}: {task}'],
+        ['Predict', 'Before running your code for {t}, guess what it will output. Task: {task}'],
+        ['Fix', 'Break one detail in your {t} code on purpose, spot the error, and fix it. Task: {task}'],
+        ['Build', 'Use {t} to create something inspired by your favourite topic. Task: {task}'],
+        ['Challenge', 'Solve this {t} task from memory without peeking at hints: {task}']
       ];
       const LANGUAGES = [
         { id: 'Python', icon: '🐍', desc: 'Beginner-friendly syntax for AI, automation, and games.', starter: 'print("Hello, CodeMentor!")' },
@@ -1028,12 +1065,13 @@
         for (let i = 0; i < 150; i++) {
           const topic = topics[Math.floor(i / 5)];
           const [stage, descTpl] = STAGES[i % 5];
+          const task = TOPIC_TASKS[topic] || ('Write a small ' + langId + ' example practicing ' + topic + '.');
           list.push({
             id: i + 1,
             stage,
             topic,
             title: (i + 1) + '. ' + stage + ': ' + topic,
-            desc: descTpl.replace('{t}', topic)
+            desc: descTpl.replace('{t}', topic).replace('{task}', task)
           });
         }
         return list;
@@ -1056,6 +1094,7 @@
       }
       window.openLang = function (id) {
         activeLang = LANGUAGES.find((l) => l.id === id) || LANGUAGES[0];
+        writeJson(KEYS.lastLang, activeLang.id);
         $('curr-lang-title').textContent = activeLang.id + ' Learning Path';
         renderCurriculum();
         window.switchTab('curriculum');
@@ -1083,12 +1122,15 @@
       window.openLesson = function (id) {
         const lessons = getLessonList(activeLang.id);
         activeLesson = lessons.find((x) => x.id === id) || lessons[0];
+        writeJson(KEYS.lastLang, activeLang.id);
+        writeJson(KEYS.lastLesson, activeLesson.id);
         const key = activeLang.id + '-' + activeLesson.id;
         const isDone = readJson(KEYS.completedLessons, []).includes(key);
         $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of 150 · ' + activeLesson.stage;
         $('lesson-title').textContent = activeLesson.title;
-        $('lesson-desc').textContent = activeLesson.desc + ' Starter: ' + activeLang.starter;
-        $('ws-code').value = activeLang.starter;
+        $('lesson-desc').textContent = activeLesson.desc;
+        $('ws-code').value = '';
+        $('ws-code').placeholder = 'Write your ' + activeLang.id + ' code here...';
         $('ws-feedback').className = 'hidden p-3.5 rounded-2xl text-xs sm:text-sm';
         $('lesson-status').textContent = isDone ? 'Completed (+10 XP)' : 'In Progress';
         window.switchTab('workspace');
@@ -1098,7 +1140,7 @@
         const fb = $('ws-feedback');
         if (val.length < 4) {
           fb.className = 'p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs sm:text-sm';
-          fb.textContent = 'Type your snippet first! Example: ' + activeLang.starter;
+          fb.textContent = 'Type your ' + activeLang.id + ' answer first! Ask Mochi in the corner if you need a hint.';
           return;
         }
         fb.className = 'p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm';
@@ -2291,6 +2333,7 @@
       };
 
       window.endMochiTour = function (openAuth) {
+        writeJson(KEYS.tourDone, true);
         clearInterval(typeTimer);
         hideMochiHands();
         clearHighlight();
@@ -2324,7 +2367,24 @@
       /* ===================== INITIALIZE APP ===================== */
       document.documentElement.classList.toggle('dark', readJson(KEYS.theme, true));
       renderLanguages();
+      const savedLangId = readJson(KEYS.lastLang, null);
+      if (savedLangId) {
+        activeLang = LANGUAGES.find((l) => l.id === savedLangId) || LANGUAGES[0];
+        $('curr-lang-title').textContent = activeLang.id + ' Learning Path';
+      }
       renderCurriculum();
+      const savedLessonId = readJson(KEYS.lastLesson, null);
+      if (savedLessonId) {
+        const lessons = getLessonList(activeLang.id);
+        activeLesson = lessons.find((x) => x.id === savedLessonId) || lessons[0];
+        const isDone = readJson(KEYS.completedLessons, []).includes(activeLang.id + '-' + activeLesson.id);
+        $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of 150 · ' + activeLesson.stage;
+        $('lesson-title').textContent = activeLesson.title;
+        $('lesson-desc').textContent = activeLesson.desc;
+        $('ws-code').value = '';
+        $('ws-code').placeholder = 'Write your ' + activeLang.id + ' code here...';
+        $('lesson-status').textContent = isDone ? 'Completed (+10 XP)' : 'In Progress';
+      }
       updateHeaderStats();
       updateAuthBtn();
       updateBookmarkBadge();
@@ -2334,11 +2394,14 @@
         drawMochi();
       });
       drawMochi();
-      if (readJson(KEYS.currentUser, null)) {
+      const signedInUser = readJson(KEYS.currentUser, null);
+      if (signedInUser) {
         $('mochi-corner').hidden = false;
         renderCornerMochi();
       }
-      window.switchTab('mascot');
+      const savedTab = readJson(KEYS.lastTab, null);
+      const initialTab = savedTab || ((signedInUser || readJson(KEYS.tourDone, false)) ? 'languages' : 'mascot');
+      window.switchTab(initialTab);
       safeIcons();
     })();
   </script>
