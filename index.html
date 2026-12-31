@@ -91,6 +91,149 @@
     }
     .flashcard-back { transform: rotateY(180deg); }
 
+    /* 3D Stacked Deck Layers */
+    .fc-deck {
+      position: relative;
+      min-height: 288px;
+      padding-bottom: 18px;
+    }
+    .fc-stack-layer {
+      position: absolute;
+      inset: 0 0 18px 0;
+      border-radius: 1rem;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .fc-stack-back {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transform: translateY(14px) scale(0.92);
+      z-index: 1;
+    }
+    .fc-stack-mid {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      transform: translateY(7px) scale(0.96);
+      z-index: 2;
+    }
+    .fc-active-wrap {
+      position: relative;
+      z-index: 3;
+      will-change: transform, opacity, filter;
+    }
+
+    /* Slide-to-back-of-stack animation */
+    @keyframes fcSendToBack {
+      0% { transform: translateX(0) translateY(0) scale(1) rotate(0deg); opacity: 1; z-index: 4; }
+      45% { transform: translateX(62%) translateY(-14px) scale(0.94) rotate(8deg); opacity: 0.92; z-index: 4; }
+      50% { z-index: 0; }
+      100% { transform: translateX(0) translateY(14px) scale(0.92) rotate(0deg); opacity: 0.35; z-index: 0; }
+    }
+    @keyframes fcRiseToFront {
+      0% { transform: translateY(10px) scale(0.95); opacity: 0.55; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .fc-anim-send-back {
+      animation: fcSendToBack 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+    .fc-anim-rise-front {
+      animation: fcRiseToFront 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Rare Burn-to-a-Crisp Easter Egg animation */
+    @keyframes fcBurnToCrisp {
+      0% {
+        filter: brightness(1) sepia(0) contrast(1);
+        box-shadow: 0 0 0 rgba(249, 115, 22, 0);
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      28% {
+        filter: brightness(1.18) sepia(0.75) saturate(2.8) contrast(1.25);
+        box-shadow: 0 0 28px rgba(249, 115, 22, 0.95), inset 0 0 36px rgba(234, 88, 12, 0.9);
+        transform: scale(1.02) rotate(-1deg);
+        opacity: 1;
+      }
+      60% {
+        filter: brightness(0.45) sepia(0.9) saturate(1.4) contrast(2.1) blur(0.4px);
+        box-shadow: 0 0 42px rgba(239, 68, 68, 0.85), inset 0 0 48px rgba(0, 0, 0, 0.92);
+        transform: scale(0.97) translateY(8px) rotate(1.5deg);
+        opacity: 0.88;
+      }
+      100% {
+        filter: brightness(0.08) grayscale(1) contrast(3) blur(3px);
+        box-shadow: 0 0 18px rgba(124, 45, 18, 0.3);
+        transform: scale(0.84) translateY(42px) rotate(3deg);
+        opacity: 0;
+      }
+    }
+    .fc-anim-burn {
+      animation: fcBurnToCrisp 0.95s ease-in forwards;
+      pointer-events: none;
+    }
+
+    /* Full-screen Interactive Ash Canvas */
+    #fc-ash-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 65;
+    }
+
+    /* Mochi Ash-Mopping Cleanup Crew */
+    #mochi-mopper {
+      position: fixed;
+      left: 0;
+      bottom: 8px;
+      width: 120px;
+      height: 112px;
+      pointer-events: none;
+      z-index: 66;
+      display: flex;
+      align-items: flex-end;
+      transform: translateX(-160px);
+      will-change: transform;
+      filter: drop-shadow(0 10px 18px rgba(15, 23, 42, 0.38));
+    }
+    #mochi-mopper[hidden] { display: none !important; }
+    #mochi-mopper-sprite {
+      width: 84px;
+      height: 98px;
+      transform-origin: center bottom;
+      flex-shrink: 0;
+    }
+    #mochi-mopper-sprite svg { width: 100%; height: 100%; overflow: visible; }
+    #mochi-mop-tool {
+      width: 58px;
+      height: 92px;
+      margin-left: -24px;
+      margin-bottom: -4px;
+      transform-origin: 18px 20px;
+      animation: mochiMopSwish 0.32s ease-in-out infinite alternate;
+      flex-shrink: 0;
+    }
+    @keyframes mochiMopSwish {
+      from { transform: rotate(-16deg) translateY(0px); }
+      to { transform: rotate(12deg) translateY(3px); }
+    }
+    @keyframes mochiDustPuff {
+      0% { opacity: 0.7; transform: translate(0, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-22px, -26px) scale(1.8); }
+    }
+    .mochi-dust-puff {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.65);
+      pointer-events: none;
+      z-index: 64;
+      animation: mochiDustPuff 0.55s ease-out forwards;
+    }
+
     /* Mochi Customiser Controls */
     .mochi-opt {
       padding: 7px 14px;
@@ -132,7 +275,7 @@
     @keyframes mochiZ { 50% { opacity: 0.3; transform: translate(3px, -5px); } }
     @keyframes mochiSparkle { from { opacity: 0.55; transform: scale(0.85); } to { opacity: 1; transform: scale(1.18); } }
 
-    /* Corner Sleeping Mochi Buddy (appears after Sign up / Sign in) */
+    /* Corner Sleeping Mochi Buddy */
     #mochi-corner {
       position: fixed;
       right: max(12px, env(safe-area-inset-right));
@@ -172,6 +315,7 @@
       color: #f8fafc;
     }
     #mochi-corner-bubble[hidden] { display: none !important; }
+
     /* Full-Viewport Guided Tour Stage, Motion Blur & Afterimage Trail */
     #mochi-tour-stage {
       position: fixed;
@@ -345,29 +489,6 @@
       animation: controllerVibeBlur 0.22s ease-out;
     }
 
-    /* Glitch Error Overlay inside Space Invaders */
-    @keyframes siGlitch {
-      0%, 100% { transform: translate(0); }
-      20% { transform: translate(-3px, 2px); }
-      40% { transform: translate(3px, -2px); }
-      60% { transform: translate(-2px, -1px); }
-      80% { transform: translate(2px, 1px); }
-    }
-    @keyframes siErrorVibrate {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      15% { transform: translate(-4px, 2px) rotate(-0.8deg); }
-      30% { transform: translate(4px, -2px) rotate(0.8deg); }
-      45% { transform: translate(-3px, -2px) rotate(-0.5deg); }
-      60% { transform: translate(3px, 2px) rotate(0.5deg); }
-      75% { transform: translate(-2px, 3px) rotate(-0.6deg); }
-      90% { transform: translate(2px, -3px) rotate(0.6deg); }
-    }
-    #si-error-overlay {
-      animation: none;
-    }
-    #si-error-overlay > * {
-      animation: none;
-    }
     @keyframes siScreenShake {
       0%, 100% { transform: translate(0, 0); }
       25% { transform: translate(-4px, 2px); }
@@ -422,7 +543,7 @@
         </button>
       </div>
 
-      <!-- Center: CodeMentor logo + nav tabs (full-width wrapping, no horizontal scroll) -->
+      <!-- Center: CodeMentor logo + nav tabs -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 flex-1 min-w-0">
         <button type="button" onclick="switchTab('mascot')" class="flex items-center gap-2 shrink-0 rounded-xl p-1">
           <span class="w-8 h-8 rounded-xl flex items-center justify-center shadow-md shrink-0 bg-gradient-to-br from-indigo-600 via-cyan-500 to-teal-400 text-white font-mono font-extrabold text-sm">&gt;_</span>
@@ -520,85 +641,11 @@
       </div>
     </section>
 
-    <!-- PLAYGROUND (LAST TAB — WITH SPACE INVADERS & CONTROLLER) -->
-    <section id="view-playground" data-panel="playground" class="hidden space-y-5">
-      <div class="p-5 sm:p-6 rounded-3xl liquid-glass space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="loadPlaygroundPreset('card')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Card Preset</button>
-            <button type="button" onclick="loadPlaygroundPreset('counter')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Counter Preset</button>
-            <button type="button" onclick="clearPlayground()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Clear</button>
-          </div>
-          <button type="button" onclick="runPlayground()" id="pg-run-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">Run Code</button>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
-            <div class="flex gap-1 p-2 bg-slate-900 border-b border-slate-800">
-              <button type="button" onclick="switchEditorTab('html')" id="ed-tab-html" class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-600 text-white">HTML</button>
-              <button type="button" onclick="switchEditorTab('css')" id="ed-tab-css" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">CSS</button>
-              <button type="button" onclick="switchEditorTab('js')" id="ed-tab-js" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">JS</button>
-            </div>
-            <textarea id="pg-html" rows="12" spellcheck="false" class="w-full p-3.5 bg-slate-950 text-cyan-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-            <textarea id="pg-css" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-indigo-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-            <textarea id="pg-js" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-emerald-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-          </div>
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col">
-            <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span id="pg-preview-label">Live Preview</span>
-              <span id="si-score-badge" class="hidden text-emerald-400 font-bold">SCORE: 0</span>
-            </div>
-            <iframe id="pg-iframe" sandbox="allow-scripts" title="Live Code Preview" class="w-full h-[304px] bg-slate-900 border-0"></iframe>
-
-            <!-- Playable Space Invaders Canvas built by Mochi -->
-            <div id="si-game-wrap" class="hidden relative w-full h-[304px] bg-slate-950 select-none overflow-hidden">
-              <canvas id="si-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-
-              <!-- Retro Glitch Error Overlay -->
-              <div id="si-error-overlay" class="hidden absolute inset-0 bg-rose-950/88 backdrop-blur-[2px] flex flex-col items-center justify-center p-5 text-center gap-3 z-20">
-                <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400 text-rose-200 font-mono text-[11px] font-bold tracking-wider">⚠ CRITICAL_BUG</span>
-                <p class="font-mono text-xs sm:text-sm text-rose-100 leading-relaxed max-w-xs">
-                  Alien wave overflow!<br>
-                  <span class="text-amber-300">ReferenceError: bossShield is not defined</span>
-                </p>
-                <div class="flex flex-wrap justify-center gap-2 pt-1">
-                  <button type="button" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-lg">Sign up &amp; Help Fix →</button>
-                  <button type="button" onclick="startSpaceInvadersGame()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Replay</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mini Game Controller handed to the player by Mochi -->
-        <div id="mochi-controller-wrap" class="hidden pt-2 space-y-2">
-          <div class="text-center text-xs font-mono text-slate-400">
-            <span class="text-cyan-400 font-bold">Arrow Keys / A &amp; D</span> to move · <span class="text-pink-400 font-bold">Left Click / Spacebar</span> to shoot
-          </div>
-          <div id="mochi-controller">
-            <!-- D-Pad Left / Right -->
-            <div class="flex items-center gap-2">
-              <button type="button" id="ctrl-left" class="w-11 h-11 rounded-full bg-slate-800 border border-slate-600 text-cyan-300 font-extrabold text-lg hover:bg-slate-700 active:scale-95" aria-label="Move Left">◀</button>
-              <button type="button" id="ctrl-right" class="w-11 h-11 rounded-full bg-slate-800 border border-slate-600 text-cyan-300 font-extrabold text-lg hover:bg-slate-700 active:scale-95" aria-label="Move Right">▶</button>
-            </div>
-            <!-- Center Status Light -->
-            <div class="flex flex-col items-center gap-1">
-              <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
-              <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">MochiPad</span>
-            </div>
-            <!-- Fire Button -->
-            <button type="button" id="ctrl-fire" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-rose-500/30 active:scale-95">
-              FIRE
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 1. LANGUAGES -->
     <section id="view-languages" data-panel="languages" class="hidden space-y-6">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Learn to code in <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400">any language</span>.</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400">Pick a language below to open its curriculum and start earning XP.</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Each language includes only the core lessons you actually need to learn it.</p>
       </div>
       <div id="language-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -608,7 +655,7 @@
       <div class="p-6 rounded-3xl liquid-glass flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 id="curr-lang-title" class="text-2xl font-extrabold">Python Learning Path</h2>
-          <p id="curr-lang-desc" class="text-sm text-slate-500 dark:text-slate-400">Complete sample lessons to build your streak and earn XP.</p>
+          <p id="curr-lang-desc" class="text-sm text-slate-500 dark:text-slate-400">Complete lessons to build your streak and earn XP.</p>
         </div>
         <button type="button" onclick="switchTab('languages')" class="px-4 py-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-xs font-bold">Back to Languages</button>
       </div>
@@ -619,10 +666,10 @@
     <section id="view-workspace" data-panel="workspace" class="hidden space-y-5">
       <div class="p-6 sm:p-8 rounded-3xl liquid-glass space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Python · Lesson 1</span>
+          <span id="lesson-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">Python · Lesson 1 of 54</span>
           <span id="lesson-status" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">In Progress</span>
         </div>
-        <h2 id="lesson-title" class="text-2xl font-extrabold">Output: Hello World</h2>
+        <h2 id="lesson-title" class="text-2xl font-extrabold">1. Learn: Output &amp; comments</h2>
         <p id="lesson-desc" class="text-sm text-slate-600 dark:text-slate-400">Type a valid snippet below and check your answer to earn +10 XP and activate your streak.</p>
         <textarea id="ws-code" rows="6" spellcheck="false" class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-sm border border-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500" placeholder='print("Hello, CodeMentor!")'></textarea>
         <div id="ws-feedback" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm"></div>
@@ -678,57 +725,31 @@
       </div>
     </section>
 
-    <!-- 6. PLAYGROUND -->
-    <section id="view-playground" data-panel="playground" class="hidden space-y-5">
-      <div class="p-5 sm:p-6 rounded-3xl liquid-glass space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="loadPlaygroundPreset('card')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Card Preset</button>
-            <button type="button" onclick="loadPlaygroundPreset('counter')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Counter Preset</button>
-            <button type="button" onclick="clearPlayground()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Clear</button>
-          </div>
-          <button type="button" onclick="runPlayground()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">Run Code</button>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
-            <div class="flex gap-1 p-2 bg-slate-900 border-b border-slate-800">
-              <button type="button" onclick="switchEditorTab('html')" id="ed-tab-html" class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-600 text-white">HTML</button>
-              <button type="button" onclick="switchEditorTab('css')" id="ed-tab-css" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">CSS</button>
-              <button type="button" onclick="switchEditorTab('js')" id="ed-tab-js" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">JS</button>
-            </div>
-            <textarea id="pg-html" rows="12" spellcheck="false" class="w-full p-3.5 bg-slate-950 text-cyan-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-            <textarea id="pg-css" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-indigo-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-            <textarea id="pg-js" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-emerald-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
-          </div>
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
-            <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">Live Preview</div>
-            <iframe id="pg-iframe" sandbox="allow-scripts" title="Live Code Preview" class="w-full h-[304px] bg-slate-900 border-0"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FLASHCARDS -->
+    <!-- 6. FLASHCARDS -->
     <section id="view-flashcards" data-panel="flashcards" class="hidden space-y-6">
       <div class="max-w-2xl mx-auto p-6 sm:p-8 rounded-3xl liquid-glass space-y-5">
         <div class="flex items-center justify-between gap-2">
           <span id="fc-counter" class="text-xs font-mono font-semibold text-emerald-400">Card 1 of 4</span>
           <button type="button" onclick="toggleBookmark('flashcard')" id="fc-bm-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Bookmark Card</button>
         </div>
-        <div class="perspective-1000">
-          <div id="fc-inner" onclick="flipFlashcard()" class="flashcard-inner cursor-pointer">
-            <div class="flashcard-face absolute inset-0 p-6 rounded-2xl bg-slate-900/95 border border-slate-700/80 flex flex-col justify-between">
-              <span class="text-xs font-mono uppercase text-cyan-400">Front — Click to flip</span>
-              <h3 id="fc-front" class="text-xl sm:text-2xl font-extrabold text-white my-auto"></h3>
-              <span class="text-xs text-slate-400">Tap card for answer</span>
-            </div>
-            <div class="flashcard-face flashcard-back absolute inset-0 p-6 rounded-2xl bg-gradient-to-br from-indigo-950 to-slate-900 border border-indigo-500/40 flex flex-col justify-between">
-              <span class="text-xs font-mono uppercase text-emerald-400">Back</span>
-              <div class="my-auto space-y-2">
-                <p id="fc-back" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
-                <pre class="p-2.5 rounded-xl bg-slate-950/90 text-cyan-300 font-mono text-xs overflow-x-auto"><code id="fc-sample"></code></pre>
+        <div id="fc-deck" class="perspective-1000 fc-deck">
+          <div class="fc-stack-layer fc-stack-back" aria-hidden="true"></div>
+          <div class="fc-stack-layer fc-stack-mid" aria-hidden="true"></div>
+          <div id="fc-active-wrap" class="fc-active-wrap">
+            <div id="fc-inner" onclick="flipFlashcard()" class="flashcard-inner cursor-pointer">
+              <div class="flashcard-face absolute inset-0 p-6 rounded-2xl bg-slate-900/95 border border-slate-700/80 flex flex-col justify-between">
+                <span class="text-xs font-mono uppercase text-cyan-400">Front — Click to flip</span>
+                <h3 id="fc-front" class="text-xl sm:text-2xl font-extrabold text-white my-auto"></h3>
+                <span class="text-xs text-slate-400">Tap card for answer</span>
               </div>
-              <span class="text-xs text-slate-400">Tap card to flip back</span>
+              <div class="flashcard-face flashcard-back absolute inset-0 p-6 rounded-2xl bg-gradient-to-br from-indigo-950 to-slate-900 border border-indigo-500/40 flex flex-col justify-between">
+                <span class="text-xs font-mono uppercase text-emerald-400">Back</span>
+                <div class="my-auto space-y-2">
+                  <p id="fc-back" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+                  <pre class="p-2.5 rounded-xl bg-slate-950/90 text-cyan-300 font-mono text-xs overflow-x-auto"><code id="fc-sample"></code></pre>
+                </div>
+                <span class="text-xs text-slate-400">Tap card to flip back</span>
+              </div>
             </div>
           </div>
         </div>
@@ -740,7 +761,7 @@
       </div>
     </section>
 
-    <!-- 8. BOOKMARKS -->
+    <!-- 7. BOOKMARKS -->
     <section id="view-bookmarks" data-panel="bookmarks" class="hidden space-y-6">
       <div class="p-6 sm:p-8 rounded-3xl liquid-glass space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -756,6 +777,77 @@
           </div>
         </div>
         <div id="bookmarks-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 8. PLAYGROUND (SINGLE INSTANCE — WITH SPACE INVADERS & MOCHIPAD CONTROLLER) -->
+    <section id="view-playground" data-panel="playground" class="hidden space-y-5">
+      <div class="p-5 sm:p-6 rounded-3xl liquid-glass space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="loadPlaygroundPreset('card')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Card Preset</button>
+            <button type="button" onclick="loadPlaygroundPreset('counter')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Counter Preset</button>
+            <button type="button" onclick="clearPlayground()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/70 dark:bg-slate-800">Clear</button>
+          </div>
+          <button type="button" onclick="runPlayground()" id="pg-run-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-500 text-white">Run Code</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
+            <div class="flex gap-1 p-2 bg-slate-900 border-b border-slate-800">
+              <button type="button" onclick="switchEditorTab('html')" id="ed-tab-html" class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-600 text-white">HTML</button>
+              <button type="button" onclick="switchEditorTab('css')" id="ed-tab-css" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">CSS</button>
+              <button type="button" onclick="switchEditorTab('js')" id="ed-tab-js" class="px-3 py-1 rounded-lg text-xs font-mono font-bold text-slate-300">JS</button>
+            </div>
+            <textarea id="pg-html" rows="12" spellcheck="false" class="w-full p-3.5 bg-slate-950 text-cyan-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+            <textarea id="pg-css" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-indigo-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+            <textarea id="pg-js" rows="12" spellcheck="false" class="hidden w-full p-3.5 bg-slate-950 text-emerald-200 font-mono text-xs sm:text-sm focus:outline-none resize-none"></textarea>
+          </div>
+          <div class="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col">
+            <div class="px-3.5 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span id="pg-preview-label">Live Preview</span>
+              <span id="si-score-badge" class="hidden text-emerald-400 font-bold">SCORE: 0</span>
+            </div>
+            <iframe id="pg-iframe" sandbox="allow-scripts" title="Live Code Preview" class="w-full h-[304px] bg-slate-900 border-0"></iframe>
+
+            <!-- Playable Space Invaders Canvas built by Mochi -->
+            <div id="si-game-wrap" class="hidden relative w-full h-[304px] bg-slate-950 select-none overflow-hidden">
+              <canvas id="si-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+
+              <!-- Retro Glitch Error Overlay -->
+              <div id="si-error-overlay" class="hidden absolute inset-0 bg-rose-950/90 backdrop-blur-[2px] flex flex-col items-center justify-center p-5 text-center gap-3 z-20">
+                <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400 text-rose-200 font-mono text-[11px] font-bold tracking-wider">⚠ CRITICAL_BUG</span>
+                <p class="font-mono text-xs sm:text-sm text-rose-100 leading-relaxed max-w-xs">
+                  Alien wave overflow!<br>
+                  <span class="text-amber-300">ReferenceError: bossShield is not defined</span>
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 pt-1">
+                  <button type="button" onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-lg">Sign up &amp; Help Fix →</button>
+                  <button type="button" onclick="startSpaceInvadersGame()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Replay</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Game Controller handed to the player by Mochi -->
+        <div id="mochi-controller-wrap" class="hidden pt-2 space-y-2">
+          <div class="text-center text-xs font-mono text-slate-400">
+            <span class="text-cyan-400 font-bold">Arrow Keys / A &amp; D</span> to move · <span class="text-pink-400 font-bold">Left Click / Spacebar</span> to shoot
+          </div>
+          <div id="mochi-controller">
+            <div class="flex items-center gap-2">
+              <button type="button" id="ctrl-left" class="w-11 h-11 rounded-full bg-slate-800 border border-slate-600 text-cyan-300 font-extrabold text-lg hover:bg-slate-700 active:scale-95" aria-label="Move Left">◀</button>
+              <button type="button" id="ctrl-right" class="w-11 h-11 rounded-full bg-slate-800 border border-slate-600 text-cyan-300 font-extrabold text-lg hover:bg-slate-700 active:scale-95" aria-label="Move Right">▶</button>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+              <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400">MochiPad</span>
+            </div>
+            <button type="button" id="ctrl-fire" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-rose-500/30 active:scale-95">
+              FIRE
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -783,8 +875,28 @@
     <span id="toast-msg"></span>
   </div>
 
-  <!-- CORNER SLEEPING MOCHI BUDDY (activates after sign up / sign in) -->
-  <div id="mochi-corner" hidden>
+  <!-- FULL-SCREEN INTERACTIVE FALLING ASH CANVAS -->
+  <canvas id="fc-ash-canvas" aria-hidden="true"></canvas>
+
+  <!-- MOCHI ASH-MOPPING CLEANUP SPRITE -->
+  <div id="mochi-mopper" hidden aria-hidden="true">
+    <div id="mochi-mopper-sprite"></div>
+    <svg id="mochi-mop-tool" viewBox="0 0 64 100" aria-hidden="true">
+      <!-- Wooden handle -->
+      <line x1="14" y1="6" x2="42" y2="74" stroke="#d97706" stroke-width="5.5" stroke-linecap="round" />
+      <line x1="14" y1="6" x2="42" y2="74" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+      <!-- Ferrule / collar -->
+      <rect x="36" y="68" width="14" height="8" rx="3" fill="#64748b" transform="rotate(-22 43 72)" />
+      <!-- Fluffy mop head -->
+      <path d="M26 78 C24 88 22 94 28 96 C32 97 34 90 36 86 C36 93 39 97 44 96 C48 95 49 89 48 84 C50 91 54 96 58 93 C62 90 59 81 55 75 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M32 78 Q31 89 33 93 M41 78 Q42 89 43 93 M49 77 Q52 86 54 90" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+      <!-- Cute cyan sparkle bow on mop -->
+      <circle cx="43" cy="72" r="3.5" fill="#22d3ee" />
+    </svg>
+  </div>
+
+  <!-- CORNER SLEEPING MOCHI BUDDY (always visible as a chatbot) -->
+  <div id="mochi-corner">
     <div id="mochi-corner-bubble" hidden>
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <span id="mochi-corner-name" class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 dark:text-cyan-400">Mochi</span>
@@ -888,6 +1000,7 @@
 
       /* ===================== TABS / NAVIGATION ===================== */
       window.switchTab = function (tab) {
+        const prevTab = readJson(KEYS.lastTab, null);
         writeJson(KEYS.lastTab, tab);
         document.querySelectorAll('[data-panel]').forEach((el) => {
           el.classList.add('hidden');
@@ -911,6 +1024,10 @@
         if (tab === 'playground') initPlayground();
         if (tab === 'flashcards') renderFlashcard();
         if (tab === 'bookmarks') renderBookmarks();
+        // Send Mochi hopping along the bottom to mop up ashes when switching tabs
+        if (prevTab && prevTab !== tab && typeof ashParticles !== 'undefined' && ashParticles.length > 0) {
+          startMochiMopCleanup();
+        }
         safeIcons();
       };
 
@@ -994,13 +1111,26 @@
         showToast('Welcome back, ' + user.name + '! ' + look.name + ' is napping in the corner.');
       };
 
-      /* ===================== 16 LANGUAGES × 150 LESSONS EACH ===================== */
-      const GENERAL_TOPICS = 'Output,Comments,Variables,Numbers,Text,Booleans,Operators,Input,If statements,Else branches,Loops,While loops,Functions,Parameters,Return values,Lists,Indexing,Searching,Sorting,Key-value data,Scope,Errors,Debugging,Files,Modules,Objects,Methods,Recursion,Testing,Mini project';
-      const SPECIAL_TOPICS = {
-        HTML: 'Page structure,Headings,Paragraphs,Links,Images,Unordered lists,Ordered lists,Tables,Forms,Inputs,Labels,Buttons,Semantic tags,Header and footer,Navigation,Sections,Articles,Attributes,IDs and classes,Audio,Video,Iframes,Metadata,Accessibility,Alt text,Form validation,Entities,Comments,Responsive viewport,Mini project',
-        CSS: 'Selectors,Colours,Fonts,Text styling,Box model,Margin,Padding,Borders,Backgrounds,Width and height,Display,Position,Flex direction,Flex alignment,Grid columns,Grid areas,Gap,Units,Media queries,Specificity,Cascade,Pseudo-classes,Pseudo-elements,Transitions,Transforms,Animations,Variables,Shadows,Accessibility,Mini project',
-        SQL: 'SELECT,Columns,WHERE,Comparisons,AND and OR,ORDER BY,LIMIT,DISTINCT,LIKE,IN,BETWEEN,NULL,COUNT,SUM and AVG,MIN and MAX,GROUP BY,HAVING,INNER JOIN,LEFT JOIN,Subqueries,INSERT,UPDATE,DELETE,CREATE TABLE,Data types,Primary keys,Foreign keys,Indexes,Views,Mini project'
+      /* ===================== 16 LANGUAGES — TAILORED LESSON COUNTS ===================== */
+      const LANG_TOPICS = {
+        HTML: 'Page structure,Headings & paragraphs,Links & images,Lists,Tables,Forms & inputs,Buttons & labels,Semantic tags,IDs & classes,Media & iframes,Accessibility & alt text,Mini project',
+        SQL: 'SELECT & columns,WHERE & comparisons,AND / OR,ORDER BY & LIMIT,DISTINCT & LIKE,NULL handling,COUNT / SUM / AVG,GROUP BY & HAVING,INNER JOIN,LEFT JOIN,Subqueries,INSERT / UPDATE / DELETE,CREATE TABLE & keys,Mini project',
+        CSS: 'Selectors,Colours & fonts,Box model,Margin & padding,Borders & backgrounds,Display & position,Flexbox direction,Flexbox alignment,Grid columns,Grid areas,Units & sizing,Media queries,Specificity,Pseudo-classes,Transitions & animations,Mini project',
+        Python: 'Output & comments,Variables,Numbers & text,Booleans & operators,Input,If / elif / else,For loops,While loops,Functions,Parameters & return,Lists & indexing,Dictionaries,String methods,List comprehensions,Scope,Errors & try/except,Files & modules,Mini project',
+        Go: 'Output & comments,Variables & types,Operators,Conditionals,Loops,Functions,Multiple returns,Slices,Maps,Structs,Methods,Interfaces,Pointers,Error handling,Packages,Goroutines,Channels,Mini project',
+        Ruby: 'Output & comments,Variables,Numbers & strings,Booleans & operators,Conditionals,Loops & iterators,Methods,Parameters & return,Arrays,Hashes,Blocks & yield,Symbols,Classes,Modules,Scope,Exceptions,Files,Mini project',
+        PHP: 'Output & tags,Variables,Data types,Operators,Conditionals,Loops,Functions,Indexed arrays,Associative arrays,Strings,Superglobals,Forms & GET/POST,Sessions & cookies,Classes & objects,Namespaces,Error handling,PDO & SQL,Mini project',
+        JavaScript: 'Output & comments,Variables (let/const),Types & operators,Conditionals,Loops,Functions,Arrow functions,Arrays,Array methods,Objects,Destructuring,Scope & closures,DOM selection,Events,Promises,Async / await,Fetch API,Errors & debugging,Modules,Mini project',
+        Swift: 'Output & comments,Variables & constants,Types & operators,Optionals,Conditionals,Loops,Functions,Closures,Arrays & dictionaries,Structs,Classes,Enums,Protocols,Extensions,Error handling,Generics,Async / await,SwiftUI basics,Testing,Mini project',
+        Kotlin: 'Output & comments,Variables & vals,Types & operators,Null safety,Conditionals & when,Loops,Functions,Lambdas,Lists & maps,Classes,Data classes,Objects & companions,Interfaces,Inheritance,Extension functions,Scope functions,Coroutines,Exceptions,Testing,Mini project',
+        TypeScript: 'Output & comments,Basic types,Type inference,Variables & operators,Conditionals,Loops,Functions & signatures,Arrays & tuples,Objects & interfaces,Type aliases,Union & literal types,Enums,Classes & modifiers,Generics,Type narrowing,Utility types,DOM typing,Async / await,Modules,Error handling,Strict config,Mini project',
+        C: 'Output & comments,Variables & types,Operators,Input (scanf),Conditionals,Loops,Functions,Scope,Arrays,Strings,Pointers,Pointer arithmetic,Dynamic memory (malloc/free),Structs,Unions & enums,Header files,File I/O,Bitwise ops,Recursion,Error checking,Debugging,Mini project',
+        Java: 'Output & comments,Variables & types,Operators,Input,Conditionals,Loops,Methods,Arrays,ArrayLists & HashMaps,Strings,Classes & objects,Constructors,Encapsulation,Inheritance,Polymorphism,Interfaces & abstract classes,Exceptions,Generics,Streams & lambdas,File I/O,Packages,Testing (JUnit),Threads basics,Mini project',
+        'C#': 'Output & comments,Variables & types,Operators,Conditionals,Loops,Methods,Arrays & Lists,Dictionaries,Strings,Classes & objects,Properties,Inheritance,Interfaces,Enums & structs,Nullables,Exceptions,LINQ basics,Generics,Delegates & events,Async / await,File I/O,Namespaces,Testing,Mini project',
+        Rust: 'Output & comments,Variables & mutability,Types & operators,Conditionals,Loops,Functions,Ownership,Borrowing & references,Slices,Structs,Methods & impl,Enums & match,Option & Result,Vectors & strings,HashMaps,Modules & crates,Error handling (?),Traits,Generics,Lifetimes,Closures,Iterators,Smart pointers,Concurrency,Testing,Mini project',
+        'C++': 'Output & comments,Variables & types,Operators,Input (cin),Conditionals,Loops,Functions,References,Pointers,Arrays & std::vector,Strings,Structs & classes,Constructors & destructors,Encapsulation,Inheritance,Polymorphism & virtual,RAII,Smart pointers,STL containers,Algorithms & lambdas,Templates,Namespaces,Exceptions,File I/O,Move semantics,Header files,Debugging,Mini project'
       };
+
       const TOPIC_TASKS = {
         Output: 'Print a greeting message and a number to the screen.',
         Comments: 'Add a single-line comment explaining what your code does.',
@@ -1033,13 +1163,13 @@
         Testing: 'Write a quick check verifying your function returns the expected output.',
         'Mini project': 'Combine variables, conditions, and loops into a tiny interactive program.'
       };
+
       const STAGES = [
         ['Learn', 'Study the basics of {t}: {task}'],
-        ['Predict', 'Before running your code for {t}, guess what it will output. Task: {task}'],
-        ['Fix', 'Break one detail in your {t} code on purpose, spot the error, and fix it. Task: {task}'],
-        ['Build', 'Use {t} to create something inspired by your favourite topic. Task: {task}'],
+        ['Build', 'Use {t} in a short {lang} example. Task: {task}'],
         ['Challenge', 'Solve this {t} task from memory without peeking at hints: {task}']
       ];
+
       const LANGUAGES = [
         { id: 'Python', icon: '🐍', desc: 'Beginner-friendly syntax for AI, automation, and games.', starter: 'print("Hello, CodeMentor!")' },
         { id: 'JavaScript', icon: '⚡', desc: 'Build interactive websites, apps, and browser experiences.', starter: 'console.log("Hello, CodeMentor!");' },
@@ -1060,20 +1190,21 @@
       ];
 
       function getLessonList(langId) {
-        const topics = (SPECIAL_TOPICS[langId] || GENERAL_TOPICS).split(',');
+        const topics = (LANG_TOPICS[langId] || LANG_TOPICS.Python).split(',');
         const list = [];
-        for (let i = 0; i < 150; i++) {
-          const topic = topics[Math.floor(i / 5)];
-          const [stage, descTpl] = STAGES[i % 5];
+        topics.forEach((topic, tIdx) => {
           const task = TOPIC_TASKS[topic] || ('Write a small ' + langId + ' example practicing ' + topic + '.');
-          list.push({
-            id: i + 1,
-            stage,
-            topic,
-            title: (i + 1) + '. ' + stage + ': ' + topic,
-            desc: descTpl.replace('{t}', topic).replace('{task}', task)
+          STAGES.forEach(([stage, descTpl], sIdx) => {
+            const num = tIdx * STAGES.length + sIdx + 1;
+            list.push({
+              id: num,
+              stage,
+              topic,
+              title: num + '. ' + stage + ': ' + topic,
+              desc: descTpl.replace('{t}', topic).replace('{lang}', langId).replace('{task}', task)
+            });
           });
-        }
+        });
         return list;
       }
 
@@ -1085,7 +1216,7 @@
           <button type="button" onclick="openLang('${l.id}')" class="text-left p-5 rounded-2xl liquid-glass hover:border-indigo-500/60 transition-all space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-3xl">${l.icon}</span>
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-bold">150 lessons</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-bold">${getLessonList(l.id).length} lessons</span>
             </div>
             <h3 class="text-lg font-extrabold">${l.id}</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400">${l.desc}</p>
@@ -1103,7 +1234,7 @@
         const done = readJson(KEYS.completedLessons, []);
         const lessons = getLessonList(activeLang.id);
         const doneCount = lessons.filter((les) => done.includes(activeLang.id + '-' + les.id)).length;
-        $('curr-lang-desc').textContent = doneCount + ' of 150 lessons completed';
+        $('curr-lang-desc').textContent = doneCount + ' of ' + lessons.length + ' lessons completed';
         $('curriculum-list').innerHTML = lessons.map((les) => {
           const key = activeLang.id + '-' + les.id;
           const isDone = done.includes(key);
@@ -1126,7 +1257,7 @@
         writeJson(KEYS.lastLesson, activeLesson.id);
         const key = activeLang.id + '-' + activeLesson.id;
         const isDone = readJson(KEYS.completedLessons, []).includes(key);
-        $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of 150 · ' + activeLesson.stage;
+        $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of ' + lessons.length + ' · ' + activeLesson.stage;
         $('lesson-title').textContent = activeLesson.title;
         $('lesson-desc').textContent = activeLesson.desc;
         $('ws-code').value = '';
@@ -1281,6 +1412,7 @@
       ];
       let fcIdx = 0;
       let fcFlipped = false;
+      let fcAnimating = false;
       const curFc = () => FLASHCARDS[fcIdx % FLASHCARDS.length];
       function renderFlashcard() {
         const fc = curFc();
@@ -1293,12 +1425,336 @@
         updateBookmarkLabels();
       }
       window.flipFlashcard = () => {
+        if (fcAnimating) return;
         fcFlipped = !fcFlipped;
         $('fc-inner').classList.toggle('is-flipped', fcFlipped);
         recordStreakActivity('Flashcard studied');
       };
-      window.nextFlashcard = () => { fcIdx = (fcIdx + 1) % FLASHCARDS.length; renderFlashcard(); };
-      window.prevFlashcard = () => { fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderFlashcard(); };
+
+      /* ---- Interactive Falling Ashes Canvas ---- */
+      let ashParticles = [];
+      let ashRaf = null;
+      let ashPointer = { x: -999, y: -999, active: false };
+      let ashCanvas = null;
+      let ashCtx = null;
+      let mochiMopping = false;
+      let mochiMopRaf = null;
+
+      function initAshCanvas() {
+        if (!ashCanvas) {
+          ashCanvas = $('fc-ash-canvas');
+          if (!ashCanvas) return;
+          ashCtx = ashCanvas.getContext('2d');
+          const resize = () => {
+            ashCanvas.width = window.innerWidth;
+            ashCanvas.height = window.innerHeight;
+          };
+          resize();
+          window.addEventListener('resize', resize);
+          window.addEventListener('mousemove', (e) => {
+            ashPointer.x = e.clientX;
+            ashPointer.y = e.clientY;
+            ashPointer.active = true;
+          });
+          window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+              ashPointer.x = e.touches[0].clientX;
+              ashPointer.y = e.touches[0].clientY;
+              ashPointer.active = true;
+            }
+          }, { passive: true });
+          window.addEventListener('mouseleave', () => { ashPointer.active = false; });
+          window.addEventListener('touchend', () => { ashPointer.active = false; });
+        }
+      }
+
+      function playBurnSound() {
+        if (tourMuted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const dur = 0.85;
+          const bufSize = Math.floor(audioCtx.sampleRate * dur);
+          const buffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            const env = Math.pow(1 - i / bufSize, 1.3);
+            const crackle = Math.random() > 0.96 ? (Math.random() * 2.2 - 1.1) : (Math.random() * 0.65 - 0.325);
+            data[i] = crackle * env;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(380, now + dur);
+          filter.Q.setValueAtTime(0.9, now);
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.26, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+
+      function spawnCardAshes(rect) {
+        initAshCanvas();
+        if (!ashCanvas) return;
+        const count = 95;
+        const maxTotal = 260;
+        for (let i = 0; i < count; i++) {
+          const isEmber = Math.random() < 0.22;
+          ashParticles.push({
+            x: rect.left + Math.random() * rect.width,
+            y: rect.top + Math.random() * rect.height,
+            vx: (Math.random() - 0.5) * 2.4,
+            vy: isEmber ? -(Math.random() * 1.6 + 0.4) : (Math.random() * 1.4 + 0.5),
+            size: isEmber ? (Math.random() * 2.8 + 1.5) : (Math.random() * 5 + 2.5),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.14,
+            color: isEmber
+              ? (Math.random() > 0.5 ? '#fb923c' : '#f97316')
+              : (['#1e293b', '#334155', '#475569', '#64748b'][Math.floor(Math.random() * 4)]),
+            alpha: isEmber ? 0.95 : (0.65 + Math.random() * 0.3),
+            isEmber,
+            emberLife: isEmber ? (45 + Math.random() * 55) : 0,
+            settled: false
+          });
+        }
+        if (ashParticles.length > maxTotal) {
+          ashParticles.splice(0, ashParticles.length - maxTotal);
+        }
+        if (!ashRaf) runAshLoop();
+      }
+
+      function runAshLoop() {
+        if (!ashCtx || !ashCanvas) return;
+        const w = ashCanvas.width;
+        const h = ashCanvas.height;
+        ashCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < ashParticles.length; i++) {
+          const p = ashParticles[i];
+          const floorY = h - 4 - (p.size * 0.6);
+
+          // Cursor/touch scattering physics
+          if (ashPointer.active) {
+            const dx = p.x - ashPointer.x;
+            const dy = p.y - ashPointer.y;
+            const dist = Math.hypot(dx, dy);
+            const radius = 110;
+            if (dist < radius && dist > 0.1) {
+              const force = (1 - dist / radius) * 3.8;
+              p.vx += (dx / dist) * force + (Math.random() - 0.5) * 0.9;
+              p.vy += (dy / dist) * force - 1.4;
+              p.vrot += (Math.random() - 0.5) * 0.12;
+              p.settled = false;
+            }
+          }
+
+          if (!p.settled) {
+            // Gentle gravity + fluttering air resistance
+            p.vy += p.isEmber ? 0.035 : 0.055;
+            p.vx += Math.sin(p.rot * 2) * 0.03;
+            p.vx *= 0.96;
+            p.vy *= 0.97;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+
+            if (p.x < 4) { p.x = 4; p.vx *= -0.4; }
+            if (p.x > w - 4) { p.x = w - 4; p.vx *= -0.4; }
+            if (p.y >= floorY) {
+              p.y = floorY;
+              p.vx *= 0.6;
+              p.vy = 0;
+              p.vrot = 0;
+              if (Math.abs(p.vx) < 0.25) p.settled = true;
+            }
+          }
+
+          if (p.isEmber && p.emberLife > 0) {
+            p.emberLife--;
+            if (p.emberLife <= 0) {
+              p.isEmber = false;
+              p.color = '#334155';
+              p.alpha = 0.72;
+            }
+          }
+
+          ashCtx.save();
+          ashCtx.translate(p.x, p.y);
+          ashCtx.rotate(p.rot);
+          ashCtx.globalAlpha = p.alpha;
+          ashCtx.fillStyle = p.color;
+          if (p.isEmber) {
+            ashCtx.shadowColor = '#f97316';
+            ashCtx.shadowBlur = 8;
+          }
+          ashCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          ashCtx.restore();
+        }
+
+        if (ashParticles.length > 0) {
+          ashRaf = requestAnimationFrame(runAshLoop);
+        } else {
+          ashCtx.clearRect(0, 0, w, h);
+          ashRaf = null;
+        }
+      }
+
+      function playMopSweepSound() {
+        if (tourMuted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const dur = 0.24;
+          const bufSize = Math.floor(audioCtx.sampleRate * dur);
+          const buffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufSize) * Math.PI);
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(900, now);
+          filter.frequency.exponentialRampToValueAtTime(1750, now + dur * 0.5);
+          filter.frequency.exponentialRampToValueAtTime(700, now + dur);
+          filter.Q.setValueAtTime(1.4, now);
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.09, now + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start(now);
+        } catch (e) {}
+      }
+
+      function spawnMopDustPuff(x, y) {
+        const puff = document.createElement('div');
+        puff.className = 'mochi-dust-puff';
+        puff.style.left = x + 'px';
+        puff.style.top = y + 'px';
+        document.body.appendChild(puff);
+        setTimeout(() => puff.remove(), 580);
+      }
+
+      function startMochiMopCleanup() {
+        const mopper = $('mochi-mopper');
+        const sprite = $('mochi-mopper-sprite');
+        if (!mopper || !sprite || mochiMopping) return;
+        mochiMopping = true;
+        sprite.innerHTML = buildMochiSvg();
+        mopper.hidden = false;
+        showToast(look.name + ' is hopping in to mop up the ashes!');
+
+        const startX = -150;
+        const endX = window.innerWidth + 150;
+        const hops = Math.max(5, Math.round(window.innerWidth / 220));
+        const duration = 2200;
+        const startTime = performance.now();
+        let lastHopIdx = -1;
+
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const x = startX + (endX - startX) * progress;
+          const hopPhase = (progress * hops) % 1;
+          const hopIdx = Math.floor(progress * hops);
+          const hopLift = Math.sin(hopPhase * Math.PI) * 34;
+
+          // Subtle squash on landing, stretch on takeoff
+          const scaleY = hopLift < 6 ? 0.9 : 1.06;
+          const scaleX = hopLift < 6 ? 1.08 : 0.95;
+          mopper.style.transform = 'translate3d(' + x + 'px,' + (-hopLift) + 'px,0) scale(' + scaleX + ',' + scaleY + ')';
+
+          // Trigger soft sweep sound & dust puff on each hop landing
+          if (hopIdx !== lastHopIdx && progress > 0.04 && progress < 0.94) {
+            lastHopIdx = hopIdx;
+            playMopSweepSound();
+            spawnMopDustPuff(x + 74, window.innerHeight - 28);
+          }
+
+          // Physically sweep and clear ashes along Mochi's mop path
+          const sweepX = x + 106;
+          if (ashParticles.length > 0) {
+            ashParticles = ashParticles.filter((p) => p.x > sweepX);
+          }
+
+          if (progress < 1) {
+            mochiMopRaf = requestAnimationFrame(tick);
+          } else {
+            ashParticles = [];
+            if (ashCtx && ashCanvas) {
+              ashCtx.clearRect(0, 0, ashCanvas.width, ashCanvas.height);
+            }
+            mopper.hidden = true;
+            mopper.style.transform = 'translate3d(-160px,0,0)';
+            mochiMopping = false;
+            mochiMopRaf = null;
+          }
+        }
+
+        if (mochiMopRaf) cancelAnimationFrame(mochiMopRaf);
+        mochiMopRaf = requestAnimationFrame(tick);
+      }
+
+      window.nextFlashcard = () => {
+        if (fcAnimating) return;
+        const wrap = $('fc-active-wrap');
+        if (!wrap) { fcIdx = (fcIdx + 1) % FLASHCARDS.length; renderFlashcard(); return; }
+        fcAnimating = true;
+        const isBurn = Math.random() < 0.15;
+
+        if (isBurn) {
+          playBurnSound();
+          showToast('Whoa! That flashcard burned to a crisp! Move your mouse through the ashes.');
+          wrap.classList.remove('fc-anim-rise-front', 'fc-anim-send-back');
+          void wrap.offsetWidth;
+          wrap.classList.add('fc-anim-burn');
+          const rect = wrap.getBoundingClientRect();
+          setTimeout(() => spawnCardAshes(rect), 280);
+          setTimeout(() => {
+            fcIdx = (fcIdx + 1) % FLASHCARDS.length;
+            renderFlashcard();
+            wrap.classList.remove('fc-anim-burn');
+            void wrap.offsetWidth;
+            wrap.classList.add('fc-anim-rise-front');
+            setTimeout(() => {
+              wrap.classList.remove('fc-anim-rise-front');
+              fcAnimating = false;
+            }, 440);
+          }, 960);
+        } else {
+          wrap.classList.remove('fc-anim-rise-front', 'fc-anim-burn');
+          void wrap.offsetWidth;
+          wrap.classList.add('fc-anim-send-back');
+          setTimeout(() => {
+            fcIdx = (fcIdx + 1) % FLASHCARDS.length;
+            renderFlashcard();
+            wrap.classList.remove('fc-anim-send-back');
+            void wrap.offsetWidth;
+            wrap.classList.add('fc-anim-rise-front');
+            setTimeout(() => {
+              wrap.classList.remove('fc-anim-rise-front');
+              fcAnimating = false;
+            }, 420);
+          }, 560);
+        }
+      };
+
+      window.prevFlashcard = () => {
+        if (fcAnimating) return;
+        fcIdx = (fcIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+        renderFlashcard();
+      };
 
       /* ===================== BOOKMARKS ===================== */
       let bmFilter = 'all';
@@ -1387,7 +1843,6 @@
         Happy: () => '<g class="mochi-blink"><g class="mochi-eyes"><ellipse cx="43" cy="66" rx="8" ry="10" fill="#2b2233"/><ellipse cx="77" cy="66" rx="8" ry="10" fill="#2b2233"/><circle cx="46" cy="62" r="3.5" fill="#fff"/><circle cx="80" cy="62" r="3.5" fill="#fff"/><circle cx="41" cy="71" r="1.5" fill="#fff"/><circle cx="75" cy="71" r="1.5" fill="#fff"/></g></g><path d="M53 79q3.5 5 7 0q3.5 5 7 0" fill="none" stroke="#2b2233" stroke-width="2.5" stroke-linecap="round"/>',
         Wink: () => '<g class="mochi-eyes"><ellipse cx="43" cy="66" rx="8" ry="10" fill="#2b2233"/><circle cx="46" cy="62" r="3.5" fill="#fff"/><path d="M69 66q8-7 16 0" fill="none" stroke="#2b2233" stroke-width="3.5" stroke-linecap="round"/></g><path d="M52 79q8 8 16 0" fill="none" stroke="#2b2233" stroke-width="2.8" stroke-linecap="round"/>',
         Sleepy: () => '<path d="M35 66q8 7 16 0M69 66q8 7 16 0" fill="none" stroke="#2b2233" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="81" r="3.5" fill="#2b2233"/><text class="mochi-zzz" x="96" y="28" font-size="16" font-weight="800" fill="#818cf8">z z</text>',
-        // Extra expressive Excited face: raised brows, gold star-eyes, bright cheeks, wide grin + tongue, floating sparkles
         Excited: () =>
           '<path d="M33 50q10-7 20-1M67 49q10-6 20 1" fill="none" stroke="#2b2233" stroke-width="3" stroke-linecap="round"/>' +
           '<ellipse cx="28" cy="78" rx="11" ry="6.5" fill="#fb7185" opacity=".78"/>' +
@@ -1406,7 +1861,6 @@
         Surprised: () => '<g class="mochi-eyes"><circle cx="43" cy="64" r="8" fill="#2b2233"/><circle cx="77" cy="64" r="8" fill="#2b2233"/><circle cx="45" cy="61" r="3" fill="#fff"/><circle cx="79" cy="61" r="3" fill="#fff"/></g><ellipse cx="60" cy="82" rx="6" ry="7" fill="#2b2233"/>'
       };
 
-      // 10 accessories (NO sunglasses!) + None
       const hats = {
         None: '',
         Bow: '<path d="M78 24l-16-9v19zM78 24l16-9v19z" fill="#f43f5e"/><circle cx="78" cy="24" r="5" fill="#be123c"/>',
@@ -1499,7 +1953,6 @@
         const q = raw.trim();
         const low = q.toLowerCase();
 
-        // Detect which language the user is talking about (ignoring "not <lang>")
         const langAliases = {
           Python: ['\\bpython\\b', '\\bpy\\b'],
           JavaScript: ['\\bjava\\s*script\\b', '\\bjs\\b'],
@@ -1528,7 +1981,6 @@
           }
         }
 
-        // Also identify code pasted directly into chat!
         if (!detectedLang) {
           if (/console\.log\s*\(|document\.getElementById|=>/.test(q)) detectedLang = 'JavaScript';
           else if (/system\.out\.println/i.test(q)) detectedLang = 'Java';
@@ -1799,7 +2251,6 @@
       let flightAnim = null;
       let currentPos = { x: window.innerWidth / 2 - 62, y: window.innerHeight / 2 - 62 };
 
-      /* ===================== MOCHI HAND DOTS & AUTO-CODING FINALE ===================== */
       function hideMochiHands() {
         clearInterval(codingTimer);
         $('mochi-hands').hidden = true;
@@ -1844,7 +2295,6 @@
           const ph = phases[phaseIdx];
           if (!ph) {
             clearInterval(codingTimer);
-            // Move hand dot to press Run Code button!
             const runBtn = $('pg-run-btn');
             if (runBtn) {
               const r = runBtn.getBoundingClientRect();
@@ -1905,7 +2355,6 @@
       let siCheerIdx = 0;
       let siPlayTimer = null;
       let siIdleTimer = null;
-      let siPlayElapsed = 0;
 
       const CHEERS = [
         'Nice shot! Keep going!',
@@ -1924,7 +2373,6 @@
       function resetSiIdleTimer() {
         if (!siRunning || siCrashed) return;
         clearTimeout(siIdleTimer);
-        // Trigger error if player is idle for 10 seconds
         siIdleTimer = setTimeout(() => {
           if (siRunning && !siCrashed) triggerSpaceInvadersError('Idle timeout');
         }, 10000);
@@ -2023,7 +2471,6 @@
         siCrashed = false;
         siRunning = true;
         clearSiTimers();
-        // Guarantee at least 30 seconds of active play before triggering the bug
         siPlayTimer = setTimeout(() => {
           if (siRunning && !siCrashed) triggerSpaceInvadersError('30s wave overflow');
         }, 30000);
@@ -2039,13 +2486,11 @@
           ctx.fillStyle = '#020617';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          // Move player
           if (siKeys.left) siPlayer.x -= siPlayer.speed;
           if (siKeys.right) siPlayer.x += siPlayer.speed;
           siPlayer.x = Math.max(22, Math.min(canvas.width - 22, siPlayer.x));
           updateControllerTilt();
 
-          // Move aliens
           let hitEdge = false;
           siAliens.forEach((a) => {
             if (!a.alive) return;
@@ -2057,7 +2502,6 @@
             siAliens.forEach((a) => { if (a.alive) a.y += 10; });
           }
 
-          // Update bullets & collisions
           siBullets.forEach((b) => { b.y += b.vy; });
           siBullets = siBullets.filter((b) => b.y > 0);
           siBullets.forEach((b) => {
@@ -2082,7 +2526,6 @@
                 if (!$('mochi-tour-stage').hidden && siAliensHit <= 4) {
                   typeTourText(CHEERS[siCheerIdx++ % CHEERS.length]);
                 }
-                // Respawn a fresh wave if the player clears them before 30s
                 if (siAliens.every((al) => !al.alive)) {
                   spawnAlienWave(canvas.width);
                 }
@@ -2090,7 +2533,6 @@
             });
           });
 
-          // Draw aliens
           siAliens.forEach((a) => {
             if (!a.alive) return;
             ctx.fillStyle = a.color;
@@ -2100,11 +2542,9 @@
             ctx.fillRect(a.x + 3, a.y - 3, 4, 4);
           });
 
-          // Draw bullets
           ctx.fillStyle = '#facc15';
           siBullets.forEach((b) => { ctx.fillRect(b.x - 2, b.y - 8, 4, 12); });
 
-          // Draw particles
           siParticles.forEach((p) => {
             p.x += p.vx;
             p.y += p.vy;
@@ -2116,7 +2556,6 @@
           ctx.globalAlpha = 1;
           siParticles = siParticles.filter((p) => p.life > 0);
 
-          // Draw player ship
           const px = siPlayer.x;
           const py = canvas.height - 22;
           ctx.fillStyle = colours[look.colour] || '#38bdf8';
@@ -2132,7 +2571,6 @@
         siRaf = requestAnimationFrame(loop);
       };
 
-      // Keyboard & Controller bindings
       window.addEventListener('keydown', (e) => {
         if (!siRunning) return;
         if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -2158,7 +2596,6 @@
       $('ctrl-fire').addEventListener('click', firePlayerBullet);
       $('ctrl-fire').addEventListener('touchstart', (e) => { e.preventDefault(); firePlayerBullet(); }, { passive: false });
 
-      // Keep Space Invaders canvas & Mochi Tour inside viewport on resize or rotation
       window.addEventListener('resize', () => {
         const wrap = $('si-game-wrap');
         const canvas = $('si-canvas');
@@ -2378,7 +2815,7 @@
         const lessons = getLessonList(activeLang.id);
         activeLesson = lessons.find((x) => x.id === savedLessonId) || lessons[0];
         const isDone = readJson(KEYS.completedLessons, []).includes(activeLang.id + '-' + activeLesson.id);
-        $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of 150 · ' + activeLesson.stage;
+        $('lesson-badge').textContent = activeLang.id + ' · Lesson ' + activeLesson.id + ' of ' + lessons.length + ' · ' + activeLesson.stage;
         $('lesson-title').textContent = activeLesson.title;
         $('lesson-desc').textContent = activeLesson.desc;
         $('ws-code').value = '';
@@ -2395,10 +2832,8 @@
       });
       drawMochi();
       const signedInUser = readJson(KEYS.currentUser, null);
-      if (signedInUser) {
-        $('mochi-corner').hidden = false;
-        renderCornerMochi();
-      }
+      $('mochi-corner').hidden = false;
+      renderCornerMochi();
       const savedTab = readJson(KEYS.lastTab, null);
       const initialTab = savedTab || ((signedInUser || readJson(KEYS.tourDone, false)) ? 'languages' : 'mascot');
       window.switchTab(initialTab);
